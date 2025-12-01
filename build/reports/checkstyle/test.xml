@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.23.1">
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\BoardPositionTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\BoardTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\CardTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\CellTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\DeckTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\GameConstsTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\GameStateTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\InfluenceApplicatorTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\InfluenceTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\MockSanguineModel.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\PlacementValidatorTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\PlayerTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\SanguineModelImplementationTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\ScoreCalculatorTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\model\TurnManagerTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\ModelInterfaceTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\reader\DeckReaderTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\strategy\ActionTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\strategy\PlayerStrategyTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\strategy\StrategyTest.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\strategy\TranscriptGenerator.java">
+</file>
+<file name="C:\Users\jaydo\Documents\IntelliJ\cs3100\f25-hw07-groups-group-dry-sunrise-4557\src\test\java\sanguine\view\TextualViewTest.java">
+</file>
+</checkstyle>
