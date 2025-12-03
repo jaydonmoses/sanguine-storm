@@ -185,6 +185,9 @@ public class SanguineModelImplementation implements SanguineModel {
 
   @Override
   public PlayerColor getCurrentPlayer() {
+    if (gameState.isGameOver()) {
+      return null;
+    }
     if (!gameState.isInProgress()) {
       throw new IllegalStateException("Game has not started yet");
     }
