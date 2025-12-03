@@ -71,17 +71,20 @@ public class MachinePlayer implements Player {
 
   @Override
   public void notifyTurn() {
-    // Machine player computes its action using strategy
-    Action action = strategy.decideAction(model);
 
-    // Publish the action to all listeners
-    if (action.getActionType() == Action.ActionType.PLACE_CARD) {
-      notifyCardSelected(action.getHandIndex());
-      notifyCellSelected(action.getRow(), action.getCol());
-      notifyMoveConfirmed();
-    } else {
-      notifyPassRequested();
-    }
+    javax.swing.SwingUtilities.invokeLater(() -> {
+      // Machine player computes its action using strategy
+      Action action = strategy.decideAction(model);
+
+      // Publish the action to all listeners
+      if (action.getActionType() == Action.ActionType.PLACE_CARD) {
+        notifyCardSelected(action.getHandIndex());
+        notifyCellSelected(action.getRow(), action.getCol());
+        notifyMoveConfirmed();
+      } else {
+        notifyPassRequested();
+      }
+    });
   }
 
   // Helper method to notify listeners of card selection
