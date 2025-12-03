@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BasicAI.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.strategy</a> &gt; <span class="el_source">BasicAI.java</span></div><h1>BasicAI.java</h1><pre class="source lang-java linenums">package sanguine.strategy;
+
+
+import java.util.List;
+import sanguine.model.Card;
+import sanguine.model.SanguineModel;
+
+/**
+ * Represents a very basic AI strategy for Sanguine.
+ * A fill-first strategy.
+ */
+@SuppressWarnings(&quot;checkstyle:AbbreviationAsWordInName&quot;)
+<span class="fc" id="L13">public class BasicAI implements PlayerStrategy {</span>
+
+  @Override
+  public Action decideAction(SanguineModel model) {
+
+<span class="fc" id="L18">    List&lt;Card&gt; hand = model.getCurrentPlayerHand();</span>
+
+<span class="fc bfc" id="L20" title="All 2 branches covered.">    for (int row = 0; row &lt; model.getNumRows(); row++) {</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">      for (int col = 0; col &lt; model.getNumCols(); col++) {</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        for (int handIndex = 0; handIndex &lt; hand.size(); handIndex++) {</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">          if (model.canPlaceCard(row, col, handIndex)) {</span>
+<span class="fc" id="L24">            return new Action(row, col, handIndex);</span>
+          }
+        }
+      }
+    }
+<span class="fc" id="L29">    return new Action();</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

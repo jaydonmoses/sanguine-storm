@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DeckReader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.reader</a> &gt; <span class="el_source">DeckReader.java</span></div><h1>DeckReader.java</h1><pre class="source lang-java linenums">package sanguine.reader;
+
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import sanguine.model.Card;
+
+/**
+ * Reads deck config files.
+ * Coordinates the parsing of card definitions.
+ */
+public class DeckReader {
+
+  private final CardParser cardParser;
+
+  /**
+   * Constructs a new reader, with its card parser.
+   */
+<span class="fc" id="L22">  public DeckReader() {</span>
+<span class="fc" id="L23">    this.cardParser = new CardParser();</span>
+<span class="fc" id="L24">  }</span>
+
+  /**
+   * Reads a deck configuration file, returning a list of cards.
+   *
+   * @param filepath path to the deck config file
+   * @return list of cards, defined in the file
+   * @throws IOException if file can't be read
+   * @throws IllegalArgumentException if file format is not valid
+   */
+  public List&lt;Card&gt; readDeck(String filepath) throws IOException {
+<span class="fc" id="L35">    validateFilepath(filepath);</span>
+<span class="fc" id="L36">    try (BufferedReader reader = new BufferedReader(new FileReader(filepath))) {</span>
+<span class="fc" id="L37">      return readAllCards(reader);</span>
+<span class="nc" id="L38">    } catch (NumberFormatException ex) {</span>
+<span class="nc" id="L39">      throw new IllegalArgumentException(ex);</span>
+    }
+  }
+
+  //validates filepath is not null or empty
+  //helper method for readDeck()
+  private void validateFilepath(String filepath) {
+<span class="fc bfc" id="L46" title="All 4 branches covered.">    if (filepath == null || filepath.trim().isEmpty()) {</span>
+<span class="fc" id="L47">      throw new IllegalArgumentException(&quot;Filepath may not be null or empty.&quot;);</span>
+    }
+<span class="fc" id="L49">  }</span>
+
+  //reads all cards from the reader
+  //helper method for readDeck()
+  private List&lt;Card&gt; readAllCards(BufferedReader reader) throws IOException {
+<span class="fc" id="L54">    List&lt;Card&gt; cards = new ArrayList&lt;&gt;();</span>
+
+    String line;
+<span class="fc bfc" id="L57" title="All 2 branches covered.">    while ((line = reader.readLine()) != null) {</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">      if (!isEmptyLine(line)) {</span>
+<span class="fc" id="L59">        Card card = cardParser.parseCard(line, reader);</span>
+<span class="fc" id="L60">        cards.add(card);</span>
+<span class="fc" id="L61">      }</span>
+    }
+
+<span class="fc" id="L64">    return cards;</span>
+  }
+
+  //checks whether or not a line is empty
+  //helper method for readAllCards()
+  private boolean isEmptyLine(String line) {
+<span class="fc" id="L70">    return line.trim().isEmpty();</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

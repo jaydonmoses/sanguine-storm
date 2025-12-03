@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.TurnManagerTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:34.739Z" hostname="JAYDONMOSES" time="0.09">
+  <properties/>
+  <testcase name="testCurrentPlayerColor" classname="sanguine.model.TurnManagerTest" time="0.002"/>
+  <testcase name="testGetCurrentPlayerConsistency" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testStartNewTurn" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testSwitchTurn" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testStartNewTurnWithEmptyDeck" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testStartNewTurnWithBothPlayers" classname="sanguine.model.TurnManagerTest" time="0.038"/>
+  <testcase name="testTurnSequenceWithCardDrawing" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testNullRedPlayer" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testBothPlayersNull" classname="sanguine.model.TurnManagerTest" time="0.002"/>
+  <testcase name="testMultipleTurnSwitches" classname="sanguine.model.TurnManagerTest" time="0.02"/>
+  <testcase name="testPlayerIndependence" classname="sanguine.model.TurnManagerTest" time="0.002"/>
+  <testcase name="testInitialState" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testFullGameTurnSequence" classname="sanguine.model.TurnManagerTest" time="0.004"/>
+  <testcase name="testNullBluePlayer" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testTurnManagerWithDifferentDeckSizes" classname="sanguine.model.TurnManagerTest" time="0.001"/>
+  <testcase name="testTurnManagerState" classname="sanguine.model.TurnManagerTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

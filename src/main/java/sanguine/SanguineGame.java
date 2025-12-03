@@ -37,7 +37,7 @@ import sanguine.view.SanguineView;
  * 
  * <p>Example:</p>
  * <pre>
- * java -jar sanguine.jar 5 11 docs/example.deck docs/example.deck human strategy1
+ * java -jar sanguine.jar 5 11 docs/red.config docs/blue.config human strategy1
  * </pre>
  */
 public final class SanguineGame {
@@ -78,10 +78,6 @@ public final class SanguineGame {
       // Create views (one for each player)
       SanguineView viewRed = new SanguineView(model);
       SanguineView viewBlue = new SanguineView(model);
-
-      // Set window titles to identify players
-      viewRed.setTitle("Sanguine Storm - Red Player");
-      viewBlue.setTitle("Sanguine Storm - Blue Player");
 
       // Position windows so they don't overlap
       viewRed.setLocation(100, 100);
@@ -158,7 +154,7 @@ public final class SanguineGame {
     System.out.println("  bluePlayer  - Blue player type: human, strategy1, strategy2, strategy3");
     System.out.println();
     System.out.println("Example:");
-    System.out.println("  java -jar sanguine.jar 5 11 docs/example.deck docs/example.deck "
+    System.out.println("  java -jar sanguine.jar 5 11 docs/red.config docs/blue.config "
         + "human strategy1");
     System.exit(1);
   }

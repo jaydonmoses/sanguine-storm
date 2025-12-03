@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SanguineView.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.view</a> &gt; <span class="el_source">SanguineView.java</span></div><h1>SanguineView.java</h1><pre class="source lang-java linenums">package sanguine.view;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import sanguine.model.PlayerColor;
+import sanguine.model.ReadonlySanguineModel;
+import sanguine.view.component.BoardPanel;
+import sanguine.view.component.HandPanel;
+import sanguine.view.component.RowScorePanel;
+import sanguine.view.coordinator.EventCoordinator;
+import sanguine.view.handler.KeyboardHandler;
+import sanguine.view.renderer.CardRenderer;
+import sanguine.view.renderer.CellRenderer;
+import sanguine.view.theme.SanguineTheme;
+
+/**
+ * Main GUI view for the Sanguine game.
+ * Displays the game board, player hands, row scores, and handles user interactions.
+ * Implements IView interface and uses MVC Stage 5 pattern with Features interface.
+ */
+public class SanguineView extends JFrame implements IView {
+
+  private final ReadonlySanguineModel model;
+  private final SelectionModel selections;
+  private final EventCoordinator coordinator;
+  
+  private HandPanel handPanel;
+  private BoardPanel boardPanel;
+  private RowScorePanel redScorePanel;
+  private RowScorePanel blueScorePanel;
+  private JLabel currentPlayerLabel;
+
+  /**
+   * Creates a new SanguineView for displaying the game.
+   *
+   * @param model the read-only model to observe game state
+   */
+  public SanguineView(ReadonlySanguineModel model) {
+<span class="nc" id="L46">    super(&quot;Sanguine Storm&quot;);</span>
+    
+<span class="nc" id="L48">    this.model = model;</span>
+<span class="nc" id="L49">    this.selections = new SelectionModel();</span>
+<span class="nc" id="L50">    this.coordinator = new EventCoordinator(selections, model, null, this::refresh);</span>
+    
+<span class="nc" id="L52">    setupFrame();</span>
+<span class="nc" id="L53">    createComponents();</span>
+<span class="nc" id="L54">    layoutComponents();</span>
+    
+<span class="nc" id="L56">    model.addModelListener(this);</span>
+<span class="nc" id="L57">  }</span>
+
+  //sets up the JFrame configuration
+  private void setupFrame() {
+<span class="nc" id="L61">    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</span>
+<span class="nc" id="L62">    setLayout(new BorderLayout());</span>
+<span class="nc" id="L63">  }</span>
+
+  //creates all view components
+  private void createComponents() {
+<span class="nc" id="L67">    CardRenderer cardRenderer = new CardRenderer();</span>
+<span class="nc" id="L68">    CellRenderer cellRenderer = new CellRenderer();</span>
+    
+<span class="nc" id="L70">    handPanel = new HandPanel(model, selections, cardRenderer, coordinator);</span>
+<span class="nc" id="L71">    boardPanel = new BoardPanel(model, selections, cellRenderer, coordinator);</span>
+<span class="nc" id="L72">    redScorePanel = new RowScorePanel(model, PlayerColor.RED);</span>
+<span class="nc" id="L73">    blueScorePanel = new RowScorePanel(model, PlayerColor.BLUE);</span>
+    
+<span class="nc" id="L75">    currentPlayerLabel = new JLabel();</span>
+<span class="nc" id="L76">    updateCurrentPlayerLabel();</span>
+<span class="nc" id="L77">  }</span>
+
+  //arranges components in the frame
+  private void layoutComponents() {
+<span class="nc" id="L81">    JPanel centerPanel = new JPanel();</span>
+<span class="nc" id="L82">    centerPanel.setLayout(new BorderLayout());</span>
+    
+<span class="nc" id="L84">    JPanel boardWithScores = new JPanel();</span>
+<span class="nc" id="L85">    boardWithScores.setLayout(new BorderLayout());</span>
+<span class="nc" id="L86">    boardWithScores.add(redScorePanel, BorderLayout.WEST);</span>
+<span class="nc" id="L87">    boardWithScores.add(boardPanel, BorderLayout.CENTER);</span>
+<span class="nc" id="L88">    boardWithScores.add(blueScorePanel, BorderLayout.EAST);</span>
+    
+<span class="nc" id="L90">    centerPanel.add(boardWithScores, BorderLayout.CENTER);</span>
+    
+<span class="nc" id="L92">    JPanel topPanel = new JPanel(new FlowLayout());</span>
+<span class="nc" id="L93">    topPanel.add(currentPlayerLabel);</span>
+    
+<span class="nc" id="L95">    add(topPanel, BorderLayout.NORTH);</span>
+<span class="nc" id="L96">    add(centerPanel, BorderLayout.CENTER);</span>
+<span class="nc" id="L97">    add(handPanel, BorderLayout.SOUTH);</span>
+<span class="nc" id="L98">    add(createButtonPanel(), BorderLayout.EAST);</span>
+    
+<span class="nc" id="L100">    pack();</span>
+<span class="nc" id="L101">  }</span>
+
+  //creates the button panel for actions
+  private JPanel createButtonPanel() {
+<span class="nc" id="L105">    JPanel buttonPanel = new JPanel();</span>
+<span class="nc" id="L106">    buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));</span>
+    
+<span class="nc" id="L108">    JButton placeButton = new JButton(&quot;Place Card&quot;);</span>
+<span class="nc" id="L109">    placeButton.setActionCommand(&quot;Place Card&quot;);</span>
+<span class="nc" id="L110">    placeButton.addActionListener(coordinator);</span>
+    
+<span class="nc" id="L112">    JButton passButton = new JButton(&quot;Pass&quot;);</span>
+<span class="nc" id="L113">    passButton.setActionCommand(&quot;Pass&quot;);</span>
+<span class="nc" id="L114">    passButton.addActionListener(coordinator);</span>
+    
+<span class="nc" id="L116">    buttonPanel.add(placeButton);</span>
+<span class="nc" id="L117">    buttonPanel.add(passButton);</span>
+    
+<span class="nc" id="L119">    return buttonPanel;</span>
+  }
+
+  //updates the current player label
+  private void updateCurrentPlayerLabel() {
+<span class="nc" id="L124">    PlayerColor current = model.getCurrentPlayer();</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">    if (current != null) {</span>
+<span class="nc" id="L126">      currentPlayerLabel.setText(&quot;Current Player: &quot; + current);</span>
+    } else {
+<span class="nc" id="L128">      currentPlayerLabel.setText(&quot;Game Over&quot;);</span>
+    }
+<span class="nc" id="L130">  }</span>
+
+  @Override
+  public void makeVisible() {
+<span class="nc" id="L134">    setVisible(true);</span>
+<span class="nc" id="L135">  }</span>
+
+  @Override
+  public void setListener(java.awt.event.ActionListener actionEvent) {
+<span class="nc" id="L139">    coordinator.setActionListener(actionEvent);</span>
+<span class="nc" id="L140">  }</span>
+
+  @Override
+  public void addFeatures(Features features) {
+<span class="nc" id="L144">    coordinator.setFeatures(features);</span>
+    
+<span class="nc" id="L146">    KeyboardHandler keyHandler = new KeyboardHandler(</span>
+        features, selections, this::refresh);
+<span class="nc" id="L148">    addKeyListener(keyHandler);</span>
+<span class="nc" id="L149">    setFocusable(true);</span>
+<span class="nc" id="L150">  }</span>
+
+  @Override
+  public void refresh() {
+<span class="nc bnc" id="L154" title="All 2 branches missed.">    if (handPanel != null) {</span>
+<span class="nc" id="L155">      handPanel.updateHand();</span>
+    }
+<span class="nc bnc" id="L157" title="All 2 branches missed.">    if (boardPanel != null) {</span>
+<span class="nc" id="L158">      boardPanel.repaint();</span>
+    }
+<span class="nc bnc" id="L160" title="All 2 branches missed.">    if (redScorePanel != null) {</span>
+<span class="nc" id="L161">      redScorePanel.repaint();</span>
+    }
+<span class="nc bnc" id="L163" title="All 2 branches missed.">    if (blueScorePanel != null) {</span>
+<span class="nc" id="L164">      blueScorePanel.repaint();</span>
+    }
+<span class="nc" id="L166">    updateCurrentPlayerLabel();</span>
+<span class="nc" id="L167">    repaint();</span>
+<span class="nc" id="L168">  }</span>
+
+  @Override
+  public void showErrorMessage(String error) {
+<span class="nc" id="L172">    JOptionPane.showMessageDialog(</span>
+        this, error, &quot;Error&quot;, JOptionPane.ERROR_MESSAGE);
+<span class="nc" id="L174">  }</span>
+
+  @Override
+  public void setTitle(String title) {
+<span class="nc" id="L178">    super.setTitle(title);</span>
+<span class="nc" id="L179">  }</span>
+
+  @Override
+  public void display() {
+<span class="nc" id="L183">    refresh();</span>
+<span class="nc" id="L184">  }</span>
+
+  @Override
+  public void stateChanged() {
+<span class="nc" id="L188">    refresh();</span>
+<span class="nc" id="L189">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

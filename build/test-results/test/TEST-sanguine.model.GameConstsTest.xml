@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.GameConstsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:33.081Z" hostname="JAYDONMOSES" time="0.289">
+  <properties/>
+  <testcase name="testCannotInstantiate" classname="sanguine.model.GameConstsTest" time="0.258"/>
+  <testcase name="testGameLogicConsistency" classname="sanguine.model.GameConstsTest" time="0.001"/>
+  <testcase name="testConstantRanges" classname="sanguine.model.GameConstsTest" time="0.001"/>
+  <testcase name="testBoardConstraints" classname="sanguine.model.GameConstsTest" time="0.001"/>
+  <testcase name="testCostConstants" classname="sanguine.model.GameConstsTest" time="0.003"/>
+  <testcase name="testPawnConstraints" classname="sanguine.model.GameConstsTest" time="0.002"/>
+  <testcase name="testMinCols" classname="sanguine.model.GameConstsTest" time="0.002"/>
+  <testcase name="testMinRows" classname="sanguine.model.GameConstsTest" time="0.001"/>
+  <testcase name="testValueConstants" classname="sanguine.model.GameConstsTest" time="0.002"/>
+  <testcase name="testMaxPawns" classname="sanguine.model.GameConstsTest" time="0.002"/>
+  <testcase name="testConstantsAreStatic" classname="sanguine.model.GameConstsTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

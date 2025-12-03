@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Sanguine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine</a> &gt; <span class="el_source">Sanguine.java</span></div><h1>Sanguine.java</h1><pre class="source lang-java linenums">package sanguine;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.List;
+import sanguine.model.Card;
+import sanguine.model.GameConsts;
+import sanguine.model.PlayerColor;
+import sanguine.model.SanguineModel;
+import sanguine.model.SanguineModelImplementation;
+import sanguine.reader.DeckReader;
+import sanguine.strategy.Action;
+import sanguine.strategy.BasicAI;
+import sanguine.strategy.PlayerStrategy;
+import sanguine.view.TextualView;
+
+/**
+ * Runs the Sanguine game.
+ * Reads a deck configuration file. Initializes the game.
+ */
+<span class="nc" id="L21">public class Sanguine {</span>
+
+  private static final int BOARD_ROWS = 3;
+  private static final int BOARD_COLUMNS = 5;
+  private static final int HAND_SIZE = 5;
+  private static final int MIN_DECK_SIZE = 8;
+
+  /**
+   * Entry point to the Sanguine game.
+   * Takes in a deck config file path as first arg.
+   * By default, creates a 3x5 board.
+   *
+   * @param args command line args (first of which is deck filepath)
+   */
+  public static void main(String[] args) {
+<span class="nc bnc" id="L36" title="All 2 branches missed.">    if (!validateArgs(args)) {</span>
+<span class="nc" id="L37">      printUsageThenExit();</span>
+<span class="nc" id="L38">      return;</span>
+    }
+
+<span class="nc" id="L41">    String filepath = args[0];</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">    if (!validateFile(filepath)) {</span>
+<span class="nc" id="L43">      printFileNotFoundThenExit(filepath);</span>
+<span class="nc" id="L44">      return;</span>
+    }
+
+    try {
+<span class="nc" id="L48">      runGame(filepath);</span>
+<span class="nc" id="L49">    } catch (IOException ex) {</span>
+<span class="nc" id="L50">      System.err.println(&quot;Error when reading deck file: &quot; + ex.getMessage());</span>
+<span class="nc" id="L51">    } catch (Exception ex) {</span>
+<span class="nc" id="L52">      System.err.println(&quot;Error duing game: &quot; + ex.getMessage());</span>
+<span class="nc" id="L53">      ex.printStackTrace();</span>
+<span class="nc" id="L54">    }</span>
+<span class="nc" id="L55">  }</span>
+
+  //validates command line arguments
+  //helper method of main()
+  private static boolean validateArgs(String[] args) {
+<span class="nc bnc" id="L60" title="All 4 branches missed.">    return args != null &amp;&amp; args.length &gt;= 1;</span>
+  }
+
+  //validates file exists
+  //helper method of main()
+  private static boolean validateFile(String filepath) {
+<span class="nc" id="L66">    File file = new File(filepath);</span>
+<span class="nc bnc" id="L67" title="All 4 branches missed.">    return file.exists() &amp;&amp; file.isFile();</span>
+  }
+
+  //prints usage instructions
+  //helper method of main()
+  private static void printUsageThenExit() {
+<span class="nc" id="L73">    System.out.println(&quot;Usage: java Sanguine &lt;deckfile&gt;&quot;);</span>
+<span class="nc" id="L74">  }</span>
+
+  //prints file not found error
+  //helper method of main()
+  private static void printFileNotFoundThenExit(String filepath) {
+<span class="nc" id="L79">    System.err.println(&quot;Error when reading deck file: &quot; + filepath);</span>
+<span class="nc" id="L80">  }</span>
+
+  //runs a game with the given deck file
+  //helper method of main()
+  private static void runGame(String filepath) throws IOException {
+
+<span class="nc" id="L86">    List&lt;Card&gt; deck = loadDeck(filepath);</span>
+
+<span class="nc bnc" id="L88" title="All 2 branches missed.">    if (!validateDeckSize(deck)) {</span>
+<span class="nc" id="L89">      return;</span>
+    }
+
+<span class="nc" id="L92">    SanguineModel model = new SanguineModelImplementation();</span>
+<span class="nc" id="L93">    TextualView view = new TextualView();</span>
+
+<span class="nc" id="L95">    startGame(model, deck);</span>
+
+<span class="nc" id="L97">    System.out.println(&quot;Initial board:&quot;);</span>
+<span class="nc" id="L98">    view.printBoard(model);</span>
+<span class="nc" id="L99">    System.out.println();</span>
+
+<span class="nc" id="L101">    playGameAuto(model, view);</span>
+<span class="nc" id="L102">    printFinalResults(model, view);</span>
+
+<span class="nc" id="L104">  }</span>
+
+  //plays the game with a basic AI strategy
+  private static void playGameAuto(SanguineModel model, TextualView view) {
+<span class="nc" id="L108">    PlayerStrategy strategy = new BasicAI();</span>
+<span class="nc" id="L109">    int turnCount = 0;</span>
+
+<span class="nc bnc" id="L111" title="All 4 branches missed.">    while (!model.isGameOver() &amp;&amp; turnCount &lt; GameConsts.MAX_TURNS) {</span>
+<span class="nc" id="L112">      PlayerColor currentPlayer = model.getCurrentPlayer();</span>
+<span class="nc" id="L113">      Action action = strategy.decideAction(model);</span>
+<span class="nc" id="L114">      executeAction(model, action, currentPlayer);</span>
+<span class="nc" id="L115">      view.printBoard(model);</span>
+<span class="nc" id="L116">      System.out.println();</span>
+<span class="nc" id="L117">      turnCount++;</span>
+<span class="nc" id="L118">    }</span>
+
+<span class="nc bnc" id="L120" title="All 2 branches missed.">    if (turnCount &gt;= GameConsts.MAX_TURNS) {</span>
+<span class="nc" id="L121">      System.out.println(&quot;Maximum number of turns reached.&quot;);</span>
+    }
+<span class="nc" id="L123">  }</span>
+
+  //executes an action, printing to console what happened
+  private static void executeAction(
+      SanguineModel model,
+      Action action,
+      PlayerColor currentPlayer) {
+
+<span class="nc bnc" id="L131" title="All 2 branches missed.">    if (action.getActionType() == Action.ActionType.PLACE_CARD) {</span>
+<span class="nc" id="L132">      System.out.println(currentPlayer</span>
+<span class="nc" id="L133">          + &quot; placed card at (&quot; + action.getRow() + &quot;, &quot; + action.getCol() + &quot;)&quot;);</span>
+<span class="nc" id="L134">      model.placeCard(action.getRow(), action.getCol(), action.getHandIndex());</span>
+    } else {
+<span class="nc" id="L136">      System.out.println(currentPlayer + &quot; passed&quot;);</span>
+<span class="nc" id="L137">      model.pass();</span>
+    }
+
+<span class="nc" id="L140">  }</span>
+
+  //loads the deck from the given filepath
+  //helper method of runGame()
+  private static List&lt;Card&gt; loadDeck(String filepath) throws IOException {
+<span class="nc" id="L145">    DeckReader reader = new DeckReader();</span>
+<span class="nc" id="L146">    return reader.readDeck(filepath);</span>
+  }
+
+  //validates deck has enough cards
+  //helper method of runGame()
+  private static boolean validateDeckSize(List&lt;Card&gt; deck) {
+<span class="nc bnc" id="L152" title="All 2 branches missed.">    if (deck.size() &lt; MIN_DECK_SIZE) {</span>
+<span class="nc" id="L153">      System.err.println(&quot;Invalid deck size: &quot; + deck.size());</span>
+<span class="nc" id="L154">      return false;</span>
+    }
+<span class="nc" id="L156">    return true;</span>
+  }
+
+  //starts game with the given deck
+  private static void startGame(SanguineModel model, List&lt;Card&gt; deck) {
+<span class="nc" id="L161">    model.startGame(deck, deck, BOARD_ROWS, BOARD_COLUMNS, HAND_SIZE);</span>
+<span class="nc" id="L162">  }</span>
+
+  //prints final game results
+  //helper method of runGame()
+  private static void printFinalResults(SanguineModel model, TextualView view) {
+<span class="nc bnc" id="L167" title="All 2 branches missed.">    if (!model.isGameOver()) {</span>
+<span class="nc" id="L168">      return;</span>
+    }
+
+<span class="nc" id="L171">    System.out.println(&quot;Game Over&quot;);</span>
+<span class="nc" id="L172">    System.out.println(&quot;\nFinal Board:&quot;);</span>
+<span class="nc" id="L173">    view.printBoard(model);</span>
+<span class="nc" id="L174">    System.out.println();</span>
+<span class="nc" id="L175">    printFinalScores(model);</span>
+<span class="nc" id="L176">    printWinner(model);</span>
+<span class="nc" id="L177">  }</span>
+
+  //prints the final score
+  //helper method of printFinalResults()
+  private static void printFinalScores(SanguineModel model) {
+<span class="nc" id="L182">    System.out.println(&quot;Final Scores:&quot;);</span>
+<span class="nc" id="L183">    System.out.println(&quot;Red's Score: &quot; + model.getTotalScore(PlayerColor.RED));</span>
+<span class="nc" id="L184">    System.out.println(&quot;Blues's Score: &quot; + model.getTotalScore(PlayerColor.BLUE));</span>
+<span class="nc" id="L185">  }</span>
+
+  //prints the winner of the game
+  //helper method of printFinalResults()
+  private static void printWinner(SanguineModel model) {
+<span class="nc" id="L190">    PlayerColor winner = model.getWinner();</span>
+<span class="nc" id="L191">    System.out.println();</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">    if (winner != null) {</span>
+<span class="nc" id="L193">      System.out.println(&quot;Winner: &quot; + winner);</span>
+    } else {
+<span class="nc" id="L195">      System.out.println(&quot;Tied game.&quot;);</span>
+    }
+<span class="nc" id="L197">  }</span>
+
+
+
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

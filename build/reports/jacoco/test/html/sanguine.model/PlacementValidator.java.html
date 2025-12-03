@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlacementValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">PlacementValidator.java</span></div><h1>PlacementValidator.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+/**
+ * Validates the placement moves of cards.
+ * Checks ownership, contents of cell, as well as requirements of pawns.
+ */
+<span class="fc" id="L7">public class PlacementValidator {</span>
+
+  /**
+   * Checks whether or not a card can be placed at the given position,
+   * by the given player.
+   * Package-private to allow SanguineModel to validate card placement moves.
+   *
+   * &lt;p&gt;Conditions:
+   *  - The position is valid.
+   *  - The cell is owned by that player.
+   *  - The cell contains pawns.
+   *  - The cell has enough pawns to pay for the card's cost.
+   *
+   * @param board the game board
+   * @param position the position to check
+   * @param player the player placing the card
+   * @param card the card to place
+   * @return true, if the placement is valid/legal. Otherwise, false
+   */
+  boolean canPlace(Board board, BoardPosition position, Player player, Card card) {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">    if (!board.isInBounds(position)) {</span>
+<span class="fc" id="L28">      return false;</span>
+    }
+
+<span class="fc" id="L31">    Cell cell = board.getCellAt(position);</span>
+<span class="fc" id="L32">    return canPlaceAtCell(cell, player, card);</span>
+  }
+
+  //checks whether or not a card can be placed at a given cell
+  private boolean canPlaceAtCell(Cell cell, Player player, Card card) {
+<span class="fc bfc" id="L37" title="All 2 branches covered.">    return isOwnedByPlayer(cell, player)</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        &amp;&amp; cellHasPawns(cell)</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        &amp;&amp; hasEnoughPawns(cell, card);</span>
+  }
+
+  //checks whether or not a cell is owned by the given player
+  //helper method for canPlaceAtCell()
+  private boolean isOwnedByPlayer(Cell cell, Player player) {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">    return cell.getOwner() == player.getColor();</span>
+  }
+
+  //checks whether or not a cell contains pawns
+  //helper method for canPlaceAtCell()
+  private boolean cellHasPawns(Cell cell) {
+<span class="fc" id="L51">    return cell.hasPawns();</span>
+  }
+
+  //checks whether or not a cell has enough pawns to cover the cost of the given card
+  private boolean hasEnoughPawns(Cell cell, Card card) {
+<span class="fc bfc" id="L56" title="All 2 branches covered.">    return cell.getPawnCount() &gt;= card.getCost();</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SanguineController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.controller</a> &gt; <span class="el_source">SanguineController.java</span></div><h1>SanguineController.java</h1><pre class="source lang-java linenums">package sanguine.controller;
+
+import javax.swing.JOptionPane;
+import sanguine.model.PlayerColor;
+import sanguine.model.SanguineModel;
+import sanguine.model.TurnListener;
+import sanguine.player.Player;
+import sanguine.view.Features;
+import sanguine.view.IView;
+
+/**
+ * Controller for the Sanguine game that manages one player.
+ * Each player has their own dedicated controller that mediates between
+ * the model, view, and player implementation.
+ * 
+ * &lt;p&gt;Design Rationale: In multi-player games with asynchronous input,
+ * it makes sense for each player to have their own controller. This controller
+ * subscribes to both player actions (from view or AI) and model events (turn changes).&lt;/p&gt;
+ * 
+ * &lt;p&gt;Responsibilities:&lt;/p&gt;
+ * &lt;ul&gt;
+ *   &lt;li&gt;Enforce turn-taking: only allow actions when it's this player's turn&lt;/li&gt;
+ *   &lt;li&gt;Validate selections: ensure card and cell are selected before confirming move&lt;/li&gt;
+ *   &lt;li&gt;Handle exceptions from model and display error messages&lt;/li&gt;
+ *   &lt;li&gt;Keep view updated even for machine players&lt;/li&gt;
+ *   &lt;li&gt;Display game-over messages with winner and score&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+public class SanguineController implements Features, PlayerActionListener, TurnListener {
+
+  private final SanguineModel model;
+  private final Player player;
+  private final IView view;
+  private final PlayerColor playerColor;
+
+  // Track selections
+  private Integer selectedHandIndex;
+  private Integer selectedRow;
+  private Integer selectedCol;
+
+  // Track whether it's this player's turn
+  private boolean isMyTurn;
+
+  /**
+   * Constructs a controller for a specific player.
+   *
+   * @param model the game model
+   * @param player the player this controller manages
+   * @param view the view for this player
+   */
+<span class="nc" id="L51">  public SanguineController(SanguineModel model, Player player, IView view) {</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">    if (model == null) {</span>
+<span class="nc" id="L53">      throw new IllegalArgumentException(&quot;Model cannot be null&quot;);</span>
+    }
+<span class="nc bnc" id="L55" title="All 2 branches missed.">    if (player == null) {</span>
+<span class="nc" id="L56">      throw new IllegalArgumentException(&quot;Player cannot be null&quot;);</span>
+    }
+<span class="nc bnc" id="L58" title="All 2 branches missed.">    if (view == null) {</span>
+<span class="nc" id="L59">      throw new IllegalArgumentException(&quot;View cannot be null&quot;);</span>
+    }
+
+<span class="nc" id="L62">    this.model = model;</span>
+<span class="nc" id="L63">    this.player = player;</span>
+<span class="nc" id="L64">    this.view = view;</span>
+<span class="nc" id="L65">    this.playerColor = player.getColor();</span>
+
+    // Initialize selections as empty
+<span class="nc" id="L68">    this.selectedHandIndex = null;</span>
+<span class="nc" id="L69">    this.selectedRow = null;</span>
+<span class="nc" id="L70">    this.selectedCol = null;</span>
+<span class="nc" id="L71">    this.isMyTurn = false;</span>
+
+    // Register as listener for player actions (from view or AI)
+<span class="nc" id="L74">    player.addActionListener(this);</span>
+
+    // Register as listener for turn changes from model
+<span class="nc" id="L77">    model.addTurnListener(this);</span>
+
+    // Register as features handler for the view
+<span class="nc" id="L80">    view.addFeatures(this);</span>
+<span class="nc" id="L81">  }</span>
+
+  // ===== Features interface (from view) =====
+
+  @Override
+  public void placeCard(int row, int col, int handIndex) {
+<span class="nc bnc" id="L87" title="All 2 branches missed.">    if (!isMyTurn) {</span>
+<span class="nc" id="L88">      return; // Ignore if not this player's turn</span>
+    }
+
+    // This is the high-level &quot;place card&quot; command from Features interface
+    // We'll treat this as: select card, select cell, and confirm
+<span class="nc" id="L93">    selectedHandIndex = handIndex;</span>
+<span class="nc" id="L94">    selectedRow = row;</span>
+<span class="nc" id="L95">    selectedCol = col;</span>
+<span class="nc" id="L96">    onMoveConfirmed();</span>
+<span class="nc" id="L97">  }</span>
+
+  @Override
+  public void pass() {
+<span class="nc" id="L101">    onPassRequested();</span>
+<span class="nc" id="L102">  }</span>
+
+  @Override
+  public void newGame() {
+    // Not implemented for this assignment
+<span class="nc" id="L107">    view.showErrorMessage(&quot;New game functionality not yet implemented&quot;);</span>
+<span class="nc" id="L108">  }</span>
+
+  @Override
+  public void exitGame() {
+<span class="nc" id="L112">    System.exit(0);</span>
+<span class="nc" id="L113">  }</span>
+
+  // ===== PlayerActionListener interface (from player/view events) =====
+
+  @Override
+  public void onCardSelected(int handIndex) {
+<span class="nc bnc" id="L119" title="All 2 branches missed.">    if (!isMyTurn) {</span>
+<span class="nc" id="L120">      return; // Ignore if not this player's turn</span>
+    }
+
+<span class="nc" id="L123">    selectedHandIndex = handIndex;</span>
+<span class="nc" id="L124">    view.refresh();</span>
+<span class="nc" id="L125">  }</span>
+
+  @Override
+  public void onCellSelected(int row, int col) {
+<span class="nc bnc" id="L129" title="All 2 branches missed.">    if (!isMyTurn) {</span>
+<span class="nc" id="L130">      return; // Ignore if not this player's turn</span>
+    }
+
+<span class="nc" id="L133">    selectedRow = row;</span>
+<span class="nc" id="L134">    selectedCol = col;</span>
+<span class="nc" id="L135">    view.refresh();</span>
+<span class="nc" id="L136">  }</span>
+
+  @Override
+  public void onMoveConfirmed() {
+<span class="nc bnc" id="L140" title="All 2 branches missed.">    if (!isMyTurn) {</span>
+<span class="nc" id="L141">      return; // Ignore if not this player's turn</span>
+    }
+
+    // Validate that both card and cell are selected
+<span class="nc bnc" id="L145" title="All 6 branches missed.">    if (selectedHandIndex == null || selectedRow == null || selectedCol == null) {</span>
+<span class="nc" id="L146">      view.showErrorMessage(&quot;Please select both a card and a cell before confirming.&quot;);</span>
+<span class="nc" id="L147">      return;</span>
+    }
+
+    // Attempt to place the card
+    try {
+<span class="nc" id="L152">      model.placeCard(selectedRow, selectedCol, selectedHandIndex);</span>
+      
+      // Clear selections after successful move
+<span class="nc" id="L155">      clearSelections();</span>
+<span class="nc" id="L156">      view.refresh();</span>
+
+      // Check if game is over
+<span class="nc bnc" id="L159" title="All 2 branches missed.">      if (model.isGameOver()) {</span>
+<span class="nc" id="L160">        displayGameOver();</span>
+      }
+
+<span class="nc" id="L163">    } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L164">      view.showErrorMessage(&quot;Invalid move: &quot; + e.getMessage());</span>
+<span class="nc" id="L165">      clearSelections();</span>
+<span class="nc" id="L166">      view.refresh();</span>
+<span class="nc" id="L167">    } catch (IllegalStateException e) {</span>
+<span class="nc" id="L168">      view.showErrorMessage(&quot;Cannot place card: &quot; + e.getMessage());</span>
+<span class="nc" id="L169">      clearSelections();</span>
+<span class="nc" id="L170">      view.refresh();</span>
+<span class="nc" id="L171">    }</span>
+<span class="nc" id="L172">  }</span>
+
+  @Override
+  public void onPassRequested() {
+<span class="nc bnc" id="L176" title="All 2 branches missed.">    if (!isMyTurn) {</span>
+<span class="nc" id="L177">      return; // Ignore if not this player's turn</span>
+    }
+
+    // Clear any pending selections before passing
+<span class="nc" id="L181">    clearSelections();</span>
+
+    try {
+<span class="nc" id="L184">      model.pass();</span>
+<span class="nc" id="L185">      view.refresh();</span>
+
+      // Check if game is over
+<span class="nc bnc" id="L188" title="All 2 branches missed.">      if (model.isGameOver()) {</span>
+<span class="nc" id="L189">        displayGameOver();</span>
+      }
+
+<span class="nc" id="L192">    } catch (IllegalStateException e) {</span>
+<span class="nc" id="L193">      view.showErrorMessage(&quot;Cannot pass: &quot; + e.getMessage());</span>
+<span class="nc" id="L194">      view.refresh();</span>
+<span class="nc" id="L195">    }</span>
+<span class="nc" id="L196">  }</span>
+
+  // ===== TurnListener interface (from model) =====
+
+  @Override
+  public void onTurnChanged(PlayerColor newPlayer, boolean isGameOver) {
+    // Update whether it's this player's turn
+<span class="nc bnc" id="L203" title="All 4 branches missed.">    isMyTurn = (newPlayer == playerColor) &amp;&amp; !isGameOver;</span>
+
+    // Update view title to show turn status
+<span class="nc" id="L206">    updateViewTitle(isGameOver);</span>
+
+    // Update the view
+<span class="nc" id="L209">    view.refresh();</span>
+
+    // If it's now this player's turn and game is not over, notify the player
+<span class="nc bnc" id="L212" title="All 2 branches missed.">    if (isMyTurn) {</span>
+<span class="nc" id="L213">      player.notifyTurn();</span>
+    }
+
+    // If game is over, display results
+<span class="nc bnc" id="L217" title="All 2 branches missed.">    if (isGameOver) {</span>
+<span class="nc" id="L218">      displayGameOver();</span>
+    }
+<span class="nc" id="L220">  }</span>
+
+  // ===== Helper methods =====
+
+  /**
+   * Updates the view's title to show player and turn status.
+   *
+   * @param isGameOver whether the game has ended
+   */
+  private void updateViewTitle(boolean isGameOver) {
+<span class="nc" id="L230">    String title = &quot;Sanguine Storm - &quot; + playerColor + &quot; Player&quot;;</span>
+    
+<span class="nc bnc" id="L232" title="All 2 branches missed.">    if (isGameOver) {</span>
+<span class="nc" id="L233">      title += &quot; (Game Over)&quot;;</span>
+<span class="nc bnc" id="L234" title="All 2 branches missed.">    } else if (isMyTurn) {</span>
+<span class="nc" id="L235">      title += &quot; (Your Turn)&quot;;</span>
+    } else {
+<span class="nc" id="L237">      title += &quot; (Waiting)&quot;;</span>
+    }
+    
+<span class="nc" id="L240">    view.setTitle(title);</span>
+<span class="nc" id="L241">  }</span>
+
+  /**
+   * Clears all pending selections.
+   */
+  private void clearSelections() {
+<span class="nc" id="L247">    selectedHandIndex = null;</span>
+<span class="nc" id="L248">    selectedRow = null;</span>
+<span class="nc" id="L249">    selectedCol = null;</span>
+<span class="nc" id="L250">  }</span>
+
+  /**
+   * Displays the game over message with winner and scores.
+   */
+  private void displayGameOver() {
+<span class="nc" id="L256">    PlayerColor winner = model.getWinner();</span>
+<span class="nc" id="L257">    int redScore = model.getTotalScore(PlayerColor.RED);</span>
+<span class="nc" id="L258">    int blueScore = model.getTotalScore(PlayerColor.BLUE);</span>
+
+<span class="nc" id="L260">    StringBuilder message = new StringBuilder(&quot;Game Over!\n\n&quot;);</span>
+<span class="nc" id="L261">    message.append(&quot;Red Score: &quot;).append(redScore).append(&quot;\n&quot;);</span>
+<span class="nc" id="L262">    message.append(&quot;Blue Score: &quot;).append(blueScore).append(&quot;\n\n&quot;);</span>
+
+<span class="nc bnc" id="L264" title="All 2 branches missed.">    if (winner == null) {</span>
+<span class="nc" id="L265">      message.append(&quot;It's a tie!&quot;);</span>
+    } else {
+<span class="nc" id="L267">      message.append(&quot;Winner: &quot;).append(winner);</span>
+    }
+
+<span class="nc" id="L270">    JOptionPane.showMessageDialog(</span>
+        null,
+<span class="nc" id="L272">        message.toString(),</span>
+        &quot;Game Over&quot;,
+        JOptionPane.INFORMATION_MESSAGE
+    );
+<span class="nc" id="L276">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

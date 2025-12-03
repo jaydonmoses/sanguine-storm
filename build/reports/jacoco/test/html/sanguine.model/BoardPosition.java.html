@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BoardPosition.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">BoardPosition.java</span></div><h1>BoardPosition.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.Objects;
+
+/**
+ * An immutable representation of a position of the board.
+ * Encapsulation result: row and column coordinates are represented as a single object.
+ */
+public class BoardPosition {
+
+  private final int row;
+  private final int col;
+
+  /**
+   * Creates a new board position, with given coordinates.
+   *
+   * @param row the given row coordinate
+   * @param col the given column coordinate
+   */
+<span class="fc" id="L20">  public BoardPosition(int row, int col) {</span>
+<span class="fc" id="L21">    this.row = row;</span>
+<span class="fc" id="L22">    this.col = col;</span>
+<span class="fc" id="L23">  }</span>
+
+  /**
+   * Gets the row coordinate.
+   *
+   * @return the row coordinate
+   */
+  public int getRow() {
+<span class="fc" id="L31">    return row;</span>
+  }
+
+  /**
+   * Gets the column coordinate.
+   *
+   * @return the column coordinate
+   */
+  public int getCol() {
+<span class="fc" id="L40">    return col;</span>
+  }
+
+  /**
+   * Determines the offset from this position to another.
+   *
+   * @param other the other position
+   * @return the new position, representing the offset
+   */
+  public BoardPosition offsetTo(BoardPosition other) {
+<span class="fc" id="L50">    return new BoardPosition(other.row - this.row, other.col - this.col);</span>
+  }
+
+  /**
+   * Adds an offset to this position.
+   *
+   * @param rowOffset the row offset to add to this position
+   * @param colOffset the column offset to add to this position
+   * @return the new position, with the offset applied
+   */
+  public BoardPosition withOffset(int rowOffset, int colOffset) {
+<span class="fc" id="L61">    return new BoardPosition(row + rowOffset, col + colOffset);</span>
+  }
+
+  //checks for equality, equal if same row and col
+  @Override
+  public boolean equals(Object o) {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">    if (this == o) {</span>
+<span class="fc" id="L68">      return true;</span>
+    }
+<span class="fc bfc" id="L70" title="All 4 branches covered.">    if (o == null || getClass() != o.getClass()) {</span>
+<span class="fc" id="L71">      return false;</span>
+    }
+
+<span class="fc" id="L74">    BoardPosition position = (BoardPosition) o;</span>
+<span class="fc bfc" id="L75" title="All 4 branches covered.">    return row == position.row &amp;&amp; col == position.col;</span>
+  }
+
+  //creates a hash code, based on row and col
+  @Override
+  public int hashCode() {
+<span class="fc" id="L81">    return Objects.hash(row, col);</span>
+  }
+
+  @Override
+  public String toString() {
+<span class="fc" id="L86">    return String.format(&quot;(%d, %d)&quot;, row, col);</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.ScoreCalculatorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:34.708Z" hostname="JAYDONMOSES" time="0.014">
+  <properties/>
+  <testcase name="testRowWinnerWithSingleCard" classname="sanguine.model.ScoreCalculatorTest" time="0.003"/>
+  <testcase name="testLargerBoard" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testScoreConsistency" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testNoCardsScenario" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testMultipleCardsInSameRow" classname="sanguine.model.ScoreCalculatorTest" time="0.0"/>
+  <testcase name="testMultipleRowsWithDifferentWinners" classname="sanguine.model.ScoreCalculatorTest" time="0.0"/>
+  <testcase name="testTiedRowScore" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testRowScoreCalculation" classname="sanguine.model.ScoreCalculatorTest" time="0.002"/>
+  <testcase name="testWinnerDetermination" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testNullBoard" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <testcase name="testInitialScores" classname="sanguine.model.ScoreCalculatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

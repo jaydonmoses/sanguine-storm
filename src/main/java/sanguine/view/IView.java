@@ -49,4 +49,11 @@ public interface IView extends ModelListener {
    * @param error the error message to display
    */
   void showErrorMessage(String error);
+
+  /**
+   * Sets the title of the view window.
+   *
+   * @param title the new title for the window
+   */
+  void setTitle(String title);
 }

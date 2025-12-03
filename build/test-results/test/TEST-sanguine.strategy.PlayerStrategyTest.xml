@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.strategy.PlayerStrategyTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:35.100Z" hostname="JAYDONMOSES" time="0.04">
+  <properties/>
+  <testcase name="testPlayerStrategyHasDecideActionMethod" classname="sanguine.strategy.PlayerStrategyTest" time="0.003"/>
+  <testcase name="testPlayerStrategyInterface" classname="sanguine.strategy.PlayerStrategyTest" time="0.001"/>
+  <testcase name="testPlayerStrategyCanBeUsedPolymorphically" classname="sanguine.strategy.PlayerStrategyTest" time="0.003"/>
+  <testcase name="testBasicAiImplementsPlayerStrategy" classname="sanguine.strategy.PlayerStrategyTest" time="0.001"/>
+  <testcase name="testCustomPlayerStrategyImplementation" classname="sanguine.strategy.PlayerStrategyTest" time="0.003"/>
+  <testcase name="testMultiplePlayerStrategyImplementations" classname="sanguine.strategy.PlayerStrategyTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

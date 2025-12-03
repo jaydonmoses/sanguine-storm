@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SanguineTheme.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.view.theme</a> &gt; <span class="el_source">SanguineTheme.java</span></div><h1>SanguineTheme.java</h1><pre class="source lang-java linenums">package sanguine.view.theme;
+
+import java.awt.Color;
+import java.awt.Font;
+import sanguine.model.PlayerColor;
+
+/**
+ * Defines the visual theme constants for the Sanguine game UI.
+ * Contains colors, sizes, fonts, and styling for all visual components.
+ * Centralizes theme configuration for consistent appearance across the view.
+ */
+public class SanguineTheme {
+
+<span class="nc" id="L14">  public static final Color RED_PLAYER_COLOR = Color.RED;</span>
+<span class="nc" id="L15">  public static final Color BLUE_PLAYER_COLOR = Color.BLUE;</span>
+
+<span class="nc" id="L17">  public static final Color RED_CARD_BG = new Color(255, 200, 200);</span>
+<span class="nc" id="L18">  public static final Color BLUE_CARD_BG = new Color(125, 200, 255);</span>
+<span class="nc" id="L19">  public static final Color RED_CARD_BOARD = new Color(255, 150, 150);</span>
+<span class="nc" id="L20">  public static final Color BLUE_CARD_BOARD = new Color(75, 150, 255);</span>
+
+<span class="nc" id="L22">  public static final Color SELECT_COLOR = Color.CYAN;</span>
+
+<span class="nc" id="L24">  public static final Color INFLUENCE_YES = Color.CYAN;</span>
+<span class="nc" id="L25">  public static final Color INFLUENCE_NO = Color.GRAY;</span>
+<span class="nc" id="L26">  public static final Color INFLUENCE_CENTER = Color.YELLOW;</span>
+
+<span class="nc" id="L28">  public static final Color BORDER_COLOR = Color.BLACK;</span>
+<span class="nc" id="L29">  public static final Color TEXT_COLOR = Color.BLACK;</span>
+
+  //some educated guesses, will need to check back when actually viewing GUI!!!
+<span class="nc" id="L32">  public static final Font CARD_TITLE_FONT = new Font(&quot;Arial&quot;, Font.BOLD, 12);</span>
+<span class="nc" id="L33">  public static final Font CARD_INFO_FONT = new Font(&quot;Arial&quot;, Font.PLAIN, 10);</span>
+<span class="nc" id="L34">  public static final Font GRID_FONT = new Font(&quot;Arial&quot;, Font.PLAIN, 10);</span>
+<span class="nc" id="L35">  public static final Font PAWN_FONT = new Font(&quot;Arial&quot;, Font.BOLD, 40);</span>
+<span class="nc" id="L36">  public static final Font SCORE_FONT = new Font(&quot;Arial&quot;, Font.BOLD, 20);</span>
+<span class="nc" id="L37">  public static final Font STATUS_FONT = new Font(&quot;Arial&quot;, Font.BOLD, 16);</span>
+
+  public static final int CELL_SIZE = 100;
+  public static final int CARD_WIDTH = 120;
+  public static final int CARD_HEIGHT = 180;
+  public static final int GRID_CELL_SIZE = 15;
+  public static final int BORDER_WIDTH = 2;
+
+
+
+  private SanguineTheme() {}
+
+  /**
+   * Gets the color associated with a given player.
+   *
+   * @param player the player whose color is to be retrieved
+   * @return the color of the given player
+   */
+  public static Color getPlayerColor(PlayerColor player) {
+<span class="nc bnc" id="L56" title="All 2 branches missed.">    return player == PlayerColor.RED ? RED_PLAYER_COLOR : BLUE_PLAYER_COLOR;</span>
+  }
+
+  /**
+   * Gets the background color for a card.
+   *
+   * @param owner the owner of the card
+   * @param isSelected true, if the card is selected. Otherwise, false.
+   * @return the background color for the card
+   */
+  public static Color getCardBackground(PlayerColor owner, boolean isSelected) {
+<span class="nc bnc" id="L67" title="All 2 branches missed.">    if (isSelected) {</span>
+<span class="nc" id="L68">      return SELECT_COLOR;</span>
+    }
+
+<span class="nc bnc" id="L71" title="All 2 branches missed.">    return owner == PlayerColor.RED ? RED_CARD_BG : BLUE_CARD_BG;</span>
+
+  }
+
+  /**
+   * Gets the color for the card displayed on the board.
+   *
+   * @param owner the owner of the card
+   * @return the board display color for the card
+   */
+  public static Color getBoardCardColor(PlayerColor owner) {
+<span class="nc bnc" id="L82" title="All 2 branches missed.">    return owner == PlayerColor.RED ? RED_CARD_BOARD : BLUE_CARD_BOARD;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

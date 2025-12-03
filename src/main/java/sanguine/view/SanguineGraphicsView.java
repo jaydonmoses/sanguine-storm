@@ -192,4 +192,9 @@ public class SanguineGraphicsView extends JFrame implements IView {
     JOptionPane.showMessageDialog(this, error, "Error", JOptionPane.ERROR_MESSAGE);
   }
 
+  @Override
+  public void setTitle(String title) {
+    super.setTitle(title);
+  }
+
 }

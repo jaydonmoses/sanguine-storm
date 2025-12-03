@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameParameterValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">GameParameterValidator.java</span></div><h1>GameParameterValidator.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.List;
+
+/**
+ * Validates all game initialization params.
+ */
+<span class="fc" id="L8">public class GameParameterValidator {</span>
+
+  /**
+   * Validates all game parameters.
+   * Package-private to allow GameInitializer to validate parameters during setup.
+   *
+   * @param redDeck the Red player's deck
+   * @param blueDeck the Blue player's deck
+   * @param rows number of board rows
+   * @param cols number of board columns
+   * @param handSize starting hand size
+   * @throws IllegalArgumentException if any parameter is invalid
+   */
+  void validate(List&lt;Card&gt; redDeck, List&lt;Card&gt; blueDeck, int rows, int cols, int handSize) {
+<span class="fc" id="L22">    validateDecks(redDeck, blueDeck);</span>
+<span class="fc" id="L23">    validateBoardDimensions(rows, cols);</span>
+<span class="fc" id="L24">    validateHandSize(handSize, redDeck, blueDeck);</span>
+<span class="fc" id="L25">    validateDeckHasEnough(redDeck, blueDeck, rows, cols);</span>
+<span class="fc" id="L26">  }</span>
+
+  //validates that the decks are neither null nor empty
+  //helper method for GameParameterValidator constructor
+  private void validateDecks(List&lt;Card&gt; redDeck, List&lt;Card&gt; blueDeck) {
+<span class="pc bpc" id="L31" title="2 of 4 branches missed.">    if (redDeck == null || blueDeck == null) {</span>
+<span class="nc" id="L32">      throw new IllegalArgumentException(&quot;Decks may not be null.&quot;);</span>
+    }
+<span class="pc bpc" id="L34" title="2 of 4 branches missed.">    if (redDeck.isEmpty() || blueDeck.isEmpty()) {</span>
+<span class="nc" id="L35">      throw new IllegalArgumentException(&quot;Decks may not be empty.&quot;);</span>
+    }
+<span class="fc" id="L37">  }</span>
+
+  //validates board dimensions
+  //helper method for GameParamterValidator constructor
+  private void validateBoardDimensions(int rows, int cols) {
+<span class="fc bfc" id="L42" title="All 2 branches covered.">    if (rows &lt; GameConsts.MIN_ROWS) {</span>
+<span class="fc" id="L43">      throw new IllegalArgumentException(</span>
+          &quot;Rows may not be less than &quot; + GameConsts.MIN_ROWS + &quot;.&quot;
+              + &quot; Got: &quot; + rows);
+    }
+<span class="pc bpc" id="L47" title="1 of 4 branches missed.">    if (cols &lt; GameConsts.MIN_COLS || cols % 2 == 0) {</span>
+<span class="fc" id="L48">      throw new IllegalArgumentException(</span>
+          &quot;Columns may not be less than &quot; + GameConsts.MIN_COLS + &quot;.&quot;
+              + &quot;Must also be odd.&quot;
+              + &quot;Got: &quot; + cols);
+    }
+<span class="fc" id="L53">  }</span>
+
+  //validates that hand size doesn't exceed the hand size ratio, comparative to deck size
+  //helper method for GameParameterValidator constructor
+  private void validateHandSize(int handSize, List&lt;Card&gt; redDeck, List&lt;Card&gt; blueDeck) {
+
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">    if (handSize &lt;= 0) {</span>
+<span class="nc" id="L60">      throw new IllegalArgumentException(</span>
+          &quot;Hand size must be non-zero, positive. Got: &quot; + handSize);
+    }
+
+<span class="fc" id="L64">    int maxRedAllowed = redDeck.size() / GameConsts.MAX_HAND_SIZE_RATIO;</span>
+<span class="fc" id="L65">    int maxBlueAllowed = blueDeck.size() / GameConsts.MAX_HAND_SIZE_RATIO;</span>
+
+<span class="pc bpc" id="L67" title="1 of 4 branches missed.">    if (handSize &gt; maxRedAllowed || handSize &gt; maxBlueAllowed) {</span>
+<span class="fc" id="L68">      throw new IllegalArgumentException(</span>
+          &quot;Hand size, &quot; + handSize
+              + &quot;, is greater than 1/&quot; + GameConsts.MAX_HAND_SIZE_RATIO + &quot;of deck size. &quot;
+              + &quot;Max Red: &quot; + maxRedAllowed +  &quot; Max Blue: &quot; + maxBlueAllowed);
+    }
+<span class="fc" id="L73">  }</span>
+
+  //validates decks have enough cards to fill the board
+  //helper method for GameParameterValidator constructor
+  private void validateDeckHasEnough(List&lt;Card&gt; redDeck, List&lt;Card&gt; blueDeck, int rows, int cols) {
+<span class="fc" id="L78">    int boardSize = rows * cols;</span>
+<span class="fc" id="L79">    int minRequiredCards = boardSize / 2;</span>
+
+<span class="pc bpc" id="L81" title="2 of 4 branches missed.">    if (redDeck.size() &lt; minRequiredCards || blueDeck.size() &lt; minRequiredCards) {</span>
+<span class="nc" id="L82">      throw new IllegalArgumentException(</span>
+          &quot;Each player's deck must have, at least, &quot; + minRequiredCards
+              + &quot; cards in order to fill the &quot; + rows + &quot;x&quot; + cols + &quot; board.&quot;
+<span class="nc" id="L85">              + &quot;As of now, Red: &quot; + redDeck.size() + &quot; Blue: &quot; + blueDeck.size());</span>
+    }
+<span class="fc" id="L87">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

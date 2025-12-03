@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.reader.DeckReaderTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:34.864Z" hostname="JAYDONMOSES" time="0.142">
+  <properties/>
+  <testcase name="testReadNonExistentFile" classname="sanguine.reader.DeckReaderTest" time="0.073"/>
+  <testcase name="testReadInvalidDeck" classname="sanguine.reader.DeckReaderTest" time="0.007"/>
+  <testcase name="testReadWhitespaceFilepath" classname="sanguine.reader.DeckReaderTest" time="0.001"/>
+  <testcase name="testReadWrongFormatDeck" classname="sanguine.reader.DeckReaderTest" time="0.025"/>
+  <testcase name="testReadValidDeck" classname="sanguine.reader.DeckReaderTest" time="0.007"/>
+  <testcase name="testReadEmptyFilepath" classname="sanguine.reader.DeckReaderTest" time="0.003"/>
+  <testcase name="testReadNullFilepath" classname="sanguine.reader.DeckReaderTest" time="0.001"/>
+  <testcase name="testReadExampleDeck" classname="sanguine.reader.DeckReaderTest" time="0.018"/>
+  <testcase name="testCardValidation" classname="sanguine.reader.DeckReaderTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">GameState.java</span></div><h1>GameState.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+/**
+ * Manages the transitions between game states, tracks game state.
+ * Ensures validity in state transitions.
+ * Tracks consecutive passes.
+ */
+public class GameState {
+
+<span class="fc" id="L10">  enum State {</span>
+<span class="fc" id="L11">    NOT_STARTED,</span>
+<span class="fc" id="L12">    IN_PROGRESS,</span>
+<span class="fc" id="L13">    GAME_OVER</span>
+  }
+
+  private State state;
+  private boolean lastActionWasPass;
+
+  //creates a new game state, initially not started
+<span class="fc" id="L20">  GameState() {</span>
+<span class="fc" id="L21">    this.state = State.NOT_STARTED;</span>
+<span class="fc" id="L22">    this.lastActionWasPass = false;</span>
+<span class="fc" id="L23">  }</span>
+
+  /**
+   * Checks whether or not the game hasn't yet started.
+   * Package-private: Used by SanguineModelImplementation to validate operations.
+   * Public interface uses SanguineModel methods that check game state internally.
+   *
+   * @return true, if the game has not started. Otherwise, false
+   */
+  boolean isNotStarted() {
+<span class="fc bfc" id="L33" title="All 2 branches covered.">    return state == State.NOT_STARTED;</span>
+  }
+
+  /**
+   * Checks whether or not the game is in progress.
+   * Package-private: Used by model classes to validate state before operations.
+   * Public interface exposes game state via SanguineModel.isGameOver().
+   *
+   * @return true, if the game is in progress. Otherwise, false
+   */
+  boolean isInProgress() {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">    return state == State.IN_PROGRESS;</span>
+  }
+
+  /**
+   * Checks whether or not the game is over.
+   * Package-private: Used internally by model for state validation.
+   * Public interface exposes this via SanguineModel.isGameOver().
+   *
+   * @return true, if the game is over. Otherwise, false
+   */
+  boolean isGameOver() {
+<span class="fc bfc" id="L55" title="All 2 branches covered.">    return state == State.GAME_OVER;</span>
+  }
+
+  /**
+   * Transitions the game to an in-progress state.
+   * Package-private: Only called by SanguineModelImplementation.startGame().
+   * Not exposed in public interface to prevent external state manipulation.
+   *
+   * @throws IllegalStateException if the game has already started
+   */
+  void start() {
+<span class="fc bfc" id="L66" title="All 2 branches covered.">    if (!isNotStarted()) {</span>
+<span class="fc" id="L67">      throw new IllegalStateException(&quot;The game has already started.&quot;);</span>
+    }
+<span class="fc" id="L69">    state = State.IN_PROGRESS;</span>
+<span class="fc" id="L70">    lastActionWasPass = false;</span>
+<span class="fc" id="L71">  }</span>
+
+  /**
+   * Ends the game. Just like that.
+   * Package-private: Only called when both players pass consecutively.
+   * Game ending is automatic based on game rules, not externally controllable.
+   *
+   * @throws IllegalStateException if the game is not in progress
+   */
+  void end() {
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">    if (!isInProgress()) {</span>
+<span class="nc" id="L82">      throw new IllegalStateException(&quot;The game has already ended.&quot;);</span>
+    }
+<span class="fc" id="L84">    state = State.GAME_OVER;</span>
+<span class="fc" id="L85">  }</span>
+
+  /**
+   * Records that a given action was a pass.
+   * Package-private: Called by TurnManager when player passes.
+   * Automatically ends game if two consecutive passes occur.
+   */
+  void recordPass() {
+<span class="fc bfc" id="L93" title="All 2 branches covered.">    if (!isInProgress()) {</span>
+<span class="fc" id="L94">      throw new IllegalStateException(&quot;Many not record pass if game not in progress.&quot;);</span>
+    }
+<span class="fc bfc" id="L96" title="All 2 branches covered.">    if (lastActionWasPass) {</span>
+<span class="fc" id="L97">      end();</span>
+    } else {
+<span class="fc" id="L99">      lastActionWasPass = true;</span>
+    }
+<span class="fc" id="L101">  }</span>
+
+  /**
+   * Records that a given action was a card placement.
+   * Package-private: Called by TurnManager after successful card placement.
+   * Resets consecutive pass counter.
+   */
+  void recordCardPlaced() {
+<span class="fc bfc" id="L109" title="All 2 branches covered.">    if (!isInProgress()) {</span>
+<span class="fc" id="L110">      throw new IllegalStateException(&quot;May not record card placement if game not in progress.&quot;);</span>
+    }
+<span class="fc" id="L112">    lastActionWasPass = false;</span>
+
+<span class="fc" id="L114">  }</span>
+
+  /**
+   * Checks whether or not the last action was a pass.
+   * Package-private: Used internally to track consecutive passes.
+   * Not exposed in public interface.
+   *
+   * @return true, if the last action was a pass. Otherwise, false
+   */
+  boolean wasLastActionPass() {
+<span class="fc" id="L124">    return lastActionWasPass;</span>
+  }
+
+  /**
+   * Gets the current state of the game.
+   * Package-private: Used by model classes for state checking.
+   * Public interface provides semantic methods (isGameOver) instead of raw state.
+   *
+   * @return the current state of the game
+   */
+  State getState() {
+<span class="nc" id="L135">    return state;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

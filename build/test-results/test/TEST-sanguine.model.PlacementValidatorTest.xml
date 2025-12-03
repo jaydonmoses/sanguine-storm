@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.PlacementValidatorTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:34.224Z" hostname="JAYDONMOSES" time="0.196">
+  <properties/>
+  <testcase name="testSufficientPawns" classname="sanguine.model.PlacementValidatorTest" time="0.005"/>
+  <testcase name="testOutOfBoundsRow" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testConsistentValidation" classname="sanguine.model.PlacementValidatorTest" time="0.073"/>
+  <testcase name="testLargerBoard" classname="sanguine.model.PlacementValidatorTest" time="0.001"/>
+  <testcase name="testOutOfBoundsColumn" classname="sanguine.model.PlacementValidatorTest" time="0.001"/>
+  <testcase name="testCannotPlaceOnEmptyCell" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testValidPlacement" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testBluePlayerValidPlacement" classname="sanguine.model.PlacementValidatorTest" time="0.001"/>
+  <testcase name="testAfterPawnConversion" classname="sanguine.model.PlacementValidatorTest" time="0.001"/>
+  <testcase name="testOutOfBoundsPosition" classname="sanguine.model.PlacementValidatorTest" time="0.001"/>
+  <testcase name="testMultiplePawnCounts" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testInsufficientPawns" classname="sanguine.model.PlacementValidatorTest" time="0.004"/>
+  <testcase name="testBluePlayerCannotPlaceOnRedPawns" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testEdgeCasePositions" classname="sanguine.model.PlacementValidatorTest" time="0.002"/>
+  <testcase name="testCardPlacementAfterInfluence" classname="sanguine.model.PlacementValidatorTest" time="0.037"/>
+  <testcase name="testCannotPlaceOnCardCell" classname="sanguine.model.PlacementValidatorTest" time="0.005"/>
+  <testcase name="testCannotPlaceOnOpponentPawns" classname="sanguine.model.PlacementValidatorTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

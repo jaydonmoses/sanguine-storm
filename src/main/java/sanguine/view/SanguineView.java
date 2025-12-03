@@ -174,6 +174,11 @@ public class SanguineView extends JFrame implements IView {
   }
 
   @Override
+  public void setTitle(String title) {
+    super.setTitle(title);
+  }
+
+  @Override
   public void display() {
     refresh();
   }

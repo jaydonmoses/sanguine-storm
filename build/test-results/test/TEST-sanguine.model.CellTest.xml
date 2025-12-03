@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.CellTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:32.844Z" hostname="JAYDONMOSES" time="0.032">
+  <properties/>
+  <testcase name="testPlaceCard" classname="sanguine.model.CellTest" time="0.003"/>
+  <testcase name="testEmptyCell" classname="sanguine.model.CellTest" time="0.002"/>
+  <testcase name="testCellStateInvariants" classname="sanguine.model.CellTest" time="0.002"/>
+  <testcase name="testMultipleCardsValidation" classname="sanguine.model.CellTest" time="0.003"/>
+  <testcase name="testPlaceCardNull" classname="sanguine.model.CellTest" time="0.005"/>
+  <testcase name="testPlaceCardOnOccupiedCell" classname="sanguine.model.CellTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

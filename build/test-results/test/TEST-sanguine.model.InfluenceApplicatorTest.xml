@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.InfluenceApplicatorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:33.687Z" hostname="JAYDONMOSES" time="0.122">
+  <properties/>
+  <testcase name="testInfluenceBoundaryCheck" classname="sanguine.model.InfluenceApplicatorTest" time="0.002"/>
+  <testcase name="testCornerInfluencePattern" classname="sanguine.model.InfluenceApplicatorTest" time="0.056"/>
+  <testcase name="testInfluenceOnOpponentPawns" classname="sanguine.model.InfluenceApplicatorTest" time="0.004"/>
+  <testcase name="testRedPlayerCrossInfluence" classname="sanguine.model.InfluenceApplicatorTest" time="0.007"/>
+  <testcase name="testBluePlayerInfluenceMirroring" classname="sanguine.model.InfluenceApplicatorTest" time="0.006"/>
+  <testcase name="testMultipleInfluenceApplications" classname="sanguine.model.InfluenceApplicatorTest" time="0.006"/>
+  <testcase name="testInfluenceOnEmptyCells" classname="sanguine.model.InfluenceApplicatorTest" time="0.004"/>
+  <testcase name="testNoInfluenceCard" classname="sanguine.model.InfluenceApplicatorTest" time="0.005"/>
+  <testcase name="testInfluenceDoesNotAffectCards" classname="sanguine.model.InfluenceApplicatorTest" time="0.002"/>
+  <testcase name="testInfluenceOnOwnedPawns" classname="sanguine.model.InfluenceApplicatorTest" time="0.002"/>
+  <testcase name="testNullBoard" classname="sanguine.model.InfluenceApplicatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StubController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.controller</a> &gt; <span class="el_source">StubController.java</span></div><h1>StubController.java</h1><pre class="source lang-java linenums">package sanguine.controller;
+
+import sanguine.model.SanguineModel;
+import sanguine.view.Features;
+import sanguine.view.IView;
+
+/**
+ * A controller that prints all actions for debugging purposes.
+ */
+public class StubController implements Features {
+
+  private final SanguineModel model;
+  private final IView view;
+
+  /**
+   * Constructs a stub controller for debugging.
+   *
+   * @param model the game model
+   * @param view the game view
+   */
+<span class="nc" id="L21">  public StubController(SanguineModel model, IView view) {</span>
+<span class="nc" id="L22">    this.model = model;</span>
+<span class="nc" id="L23">    this.view = view;</span>
+
+<span class="nc" id="L25">    System.out.println(&quot;Created view.&quot;);</span>
+
+<span class="nc" id="L27">    view.addFeatures(this);</span>
+<span class="nc" id="L28">    System.out.println(&quot;Features added to view.&quot;);</span>
+<span class="nc" id="L29">  }</span>
+
+  @Override
+  public void placeCard(int row, int col, int handIndex) {
+<span class="nc" id="L33">    System.out.println(&quot;placeCard called.&quot;);</span>
+<span class="nc" id="L34">    System.out.println(&quot;row: &quot; + row + &quot; col: &quot; + col + &quot; handIndex: &quot; + handIndex);</span>
+
+    try {
+<span class="nc" id="L37">      System.out.println(&quot;Trying model.placeCard()&quot;);</span>
+<span class="nc" id="L38">      model.placeCard(row, col, handIndex);</span>
+<span class="nc" id="L39">      System.out.println(&quot;Successfully placed card.&quot;);</span>
+<span class="nc" id="L40">    } catch (IllegalStateException ex) {</span>
+<span class="nc" id="L41">      System.out.println(&quot;failed, ISE: &quot; + ex.getMessage());</span>
+<span class="nc" id="L42">    } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L43">      System.out.println(&quot;failed, IAE: &quot; + ex.getMessage());</span>
+<span class="nc" id="L44">    }</span>
+
+<span class="nc" id="L46">  }</span>
+
+  @Override
+  public void pass() {
+<span class="nc" id="L50">    System.out.println(&quot;pass called.&quot;);</span>
+
+    try {
+<span class="nc" id="L53">      System.out.println(&quot;Trying model.pass()&quot;);</span>
+<span class="nc" id="L54">      model.pass();</span>
+<span class="nc" id="L55">      System.out.println(&quot;Successfully passed.&quot;);</span>
+<span class="nc" id="L56">    } catch (IllegalStateException ex) {</span>
+<span class="nc" id="L57">      System.out.println(&quot;failed, ISE: &quot; + ex.getMessage());</span>
+<span class="nc" id="L58">    }</span>
+
+<span class="nc" id="L60">  }</span>
+
+  @Override
+  public void newGame() {
+<span class="nc" id="L64">    System.out.println(&quot;newGame called.&quot;);</span>
+<span class="nc" id="L65">  }</span>
+
+  @Override
+  public void exitGame() {
+<span class="nc" id="L69">    System.out.println(&quot;exitGame called.&quot;);</span>
+<span class="nc" id="L70">    System.exit(0);</span>
+<span class="nc" id="L71">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SanguineModelImplementation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">f25-hw07-groups-group-dry-sunrise-4557</a> &gt; <a href="index.source.html" class="el_package">sanguine.model</a> &gt; <span class="el_source">SanguineModelImplementation.java</span></div><h1>SanguineModelImplementation.java</h1><pre class="source lang-java linenums">package sanguine.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Implementation of the Sanguine model.
+ * 
+ * &lt;p&gt;Class Invariants:
+ * &lt;ul&gt;
+ *   &lt;li&gt;If game has not started (gameState.isNotStarted()): board, turnManager, 
+ *       scoreCalculator, placementValidator, and influenceApplicator are all null&lt;/li&gt;
+ *   &lt;li&gt;If game is in progress or over: all components (board, turnManager, gameState, 
+ *       scoreCalculator, placementValidator, influenceApplicator) are non-null&lt;/li&gt;
+ *   &lt;li&gt;gameState is never null (initialized in constructor)&lt;/li&gt;
+ *   &lt;li&gt;gameInitializer is never null (initialized in constructor)&lt;/li&gt;
+ *   &lt;li&gt;subscribers list is never null (initialized in constructor)&lt;/li&gt;
+ *   &lt;li&gt;Board dimensions remain constant after game starts&lt;/li&gt;
+ *   &lt;li&gt;Player hands always contain valid Card objects (no nulls)&lt;/li&gt;
+ *   &lt;li&gt;Current player alternates between RED and BLUE during game&lt;/li&gt;
+ * &lt;/ul&gt;
+ * &lt;/p&gt;
+ */
+public class SanguineModelImplementation implements SanguineModel {
+
+  private Board board;
+  private TurnManager turnManager;
+  private GameState gameState;
+  private ScoreCalculator scoreCalculator;
+  private PlacementValidator placementValidator;
+  private InfluenceApplicator influenceApplicator;
+  private final GameInitializer gameInitializer;
+<span class="fc" id="L33">  private final List&lt;ModelListener&gt; subscribers = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L34">  private final List&lt;TurnListener&gt; turnListeners = new ArrayList&lt;&gt;();</span>
+
+  /**
+   * Constructs a new Sanguine model.
+   */
+<span class="fc" id="L39">  public SanguineModelImplementation() {</span>
+<span class="fc" id="L40">    this.gameState = new GameState();</span>
+<span class="fc" id="L41">    this.gameInitializer = new GameInitializer();</span>
+<span class="fc" id="L42">  }</span>
+
+  @Override
+  public void addModelListener(ModelListener listener) {
+<span class="nc bnc" id="L46" title="All 4 branches missed.">    if (listener != null &amp;&amp; !subscribers.contains(listener)) {</span>
+<span class="nc" id="L47">      subscribers.add(listener);</span>
+    }
+<span class="nc" id="L49">  }</span>
+
+  @Override
+  public void removeModelListener(ModelListener listener) {
+<span class="nc" id="L53">    subscribers.remove(listener);</span>
+<span class="nc" id="L54">  }</span>
+
+  @Override
+  public void addTurnListener(TurnListener listener) {
+<span class="nc bnc" id="L58" title="All 4 branches missed.">    if (listener != null &amp;&amp; !turnListeners.contains(listener)) {</span>
+<span class="nc" id="L59">      turnListeners.add(listener);</span>
+    }
+<span class="nc" id="L61">  }</span>
+
+  @Override
+  public void removeTurnListener(TurnListener listener) {
+<span class="nc" id="L65">    turnListeners.remove(listener);</span>
+<span class="nc" id="L66">  }</span>
+
+  @Override
+  public void startGame(List&lt;Card&gt; redDeck,
+                        List&lt;Card&gt; blueDeck,
+                        int rows, int cols,
+                        int handSize) {
+
+<span class="fc" id="L74">    gameState.start();</span>
+
+<span class="fc" id="L76">    GameInitializer.GameComponents components</span>
+<span class="fc" id="L77">        = gameInitializer.initialize(redDeck, blueDeck, rows, cols, handSize);</span>
+
+<span class="fc" id="L79">    this.board = components.board;</span>
+<span class="fc" id="L80">    this.turnManager = components.turnManager;</span>
+<span class="fc" id="L81">    this.scoreCalculator = components.scoreCalculator;</span>
+<span class="fc" id="L82">    this.placementValidator = components.placementValidator;</span>
+<span class="fc" id="L83">    this.influenceApplicator = components.influenceApplicator;</span>
+
+<span class="fc" id="L85">    announceStateChanged();</span>
+<span class="fc" id="L86">    announceTurnChanged();</span>
+
+<span class="fc" id="L88">  }</span>
+
+  //helper method for startGame()
+  private void announceStateChanged() {
+<span class="fc" id="L92">    List&lt;ModelListener&gt; copySubs = new ArrayList&lt;&gt;(subscribers);</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">    for (ModelListener subscriber : copySubs) {</span>
+<span class="nc" id="L94">      subscriber.stateChanged();</span>
+<span class="nc" id="L95">    }</span>
+<span class="fc" id="L96">  }</span>
+
+  //notifies turn listeners of turn change
+  private void announceTurnChanged() {
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">    PlayerColor currentPlayer = turnManager != null ? turnManager.getCurrentColor() : null;</span>
+<span class="fc" id="L101">    boolean gameOver = isGameOver();</span>
+    
+<span class="fc" id="L103">    List&lt;TurnListener&gt; copyListeners = new ArrayList&lt;&gt;(turnListeners);</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">    for (TurnListener listener : copyListeners) {</span>
+<span class="nc" id="L105">      listener.onTurnChanged(currentPlayer, gameOver);</span>
+<span class="nc" id="L106">    }</span>
+<span class="fc" id="L107">  }</span>
+
+  @Override
+  public void placeCard(int row, int col, int handIndex) {
+<span class="fc" id="L111">    placeCard(new BoardPosition(row, col), handIndex);</span>
+<span class="fc" id="L112">  }</span>
+
+  @Override
+  public void placeCard(BoardPosition position, int handIndex) {
+
+<span class="fc" id="L117">    validateGameInProgress();</span>
+<span class="fc" id="L118">    validatePlacement(position, handIndex);</span>
+<span class="fc" id="L119">    executeCardPlacement(position, handIndex);</span>
+<span class="fc" id="L120">    gameState.recordCardPlaced();</span>
+<span class="fc" id="L121">    endTurn();</span>
+<span class="fc" id="L122">    announceStateChanged();</span>
+<span class="fc" id="L123">    announceTurnChanged();</span>
+
+<span class="fc" id="L125">  }</span>
+
+  //validates game is currently in progess
+  //helper method for placeCard()
+  private void validateGameInProgress() {
+<span class="fc bfc" id="L130" title="All 2 branches covered.">    if (!gameState.isInProgress()) {</span>
+<span class="fc" id="L131">      throw new IllegalStateException(&quot;Game is not currently in progress.&quot;);</span>
+    }
+<span class="fc" id="L133">  }</span>
+
+  //validates card placement is valid/legal
+  //helper method for placeCard()
+  private void validatePlacement(BoardPosition position, int handIndex) {
+<span class="fc bfc" id="L138" title="All 2 branches covered.">    if (!canPlaceCard(position, handIndex)) {</span>
+<span class="fc" id="L139">      throw new IllegalArgumentException(</span>
+          &quot;Illegal placement at &quot; + position + &quot; with the card index &quot; + handIndex);
+    }
+<span class="fc" id="L142">  }</span>
+
+  //executes a card placement, applying the card influence
+  //helper method for placeCard()
+  private void executeCardPlacement(BoardPosition position, int handIndex) {
+<span class="fc" id="L147">    Player currentPlayer = turnManager.getCurrentPlayer();</span>
+<span class="fc" id="L148">    Card card = currentPlayer.playCard(handIndex);</span>
+<span class="fc" id="L149">    Cell cell = board.getCellAt(position);</span>
+<span class="fc" id="L150">    cell.placeCard(card, currentPlayer.getColor());</span>
+<span class="fc" id="L151">    influenceApplicator.applyInfluence(card, position, currentPlayer.getColor());</span>
+<span class="fc" id="L152">  }</span>
+
+  @Override
+  public void pass() {
+<span class="fc" id="L156">    validateGameInProgress();</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">    if (gameState.wasLastActionPass()) {</span>
+<span class="fc" id="L158">      gameState.end();</span>
+    } else {
+<span class="fc" id="L160">      gameState.recordPass();</span>
+<span class="fc" id="L161">      endTurn();</span>
+    }
+
+<span class="fc" id="L164">    announceStateChanged();</span>
+<span class="fc" id="L165">    announceTurnChanged();</span>
+
+<span class="fc" id="L167">  }</span>
+
+  //ends the current turn, starts the next turn
+  //helper method for pass()
+  private void endTurn() {
+<span class="fc" id="L172">    turnManager.switchTurn();</span>
+<span class="fc" id="L173">    turnManager.startNewTurn();</span>
+<span class="fc" id="L174">  }</span>
+
+  @Override
+  public boolean isGameOver() {
+<span class="fc" id="L178">    return gameState.isGameOver();</span>
+  }
+
+  @Override
+  public PlayerColor getWinner() {
+<span class="fc bfc" id="L183" title="All 2 branches covered.">    return (isGameOver()) ? scoreCalculator.determineWinner() : null;</span>
+  }
+
+  @Override
+  public PlayerColor getCurrentPlayer() {
+<span class="fc bfc" id="L188" title="All 2 branches covered.">    if (!gameState.isInProgress()) {</span>
+<span class="fc" id="L189">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="fc" id="L191">    return turnManager.getCurrentColor();</span>
+  }
+
+  @Override
+  public int getNumRows() {
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">    return (board != null) ? board.getRows() : 0;</span>
+  }
+
+  @Override
+  public int getNumCols() {
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">    return (board != null) ? board.getCols() : 0;</span>
+  }
+
+  @Override
+  public boolean hasCard(int row, int col) {
+<span class="pc bpc" id="L206" title="1 of 2 branches missed.">    return isCellAccessible(row, col)</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">        &amp;&amp; board.getCellAt(row, col).hasCard();</span>
+  }
+
+  @Override
+  public boolean hasCard(BoardPosition position) {
+<span class="fc" id="L212">    return hasCard(position.getRow(), position.getCol());</span>
+  }
+
+  //checks whether or not a cell position is accessible
+  private boolean isCellAccessible(int row, int col) {
+<span class="pc bpc" id="L217" title="2 of 4 branches missed.">    return board != null &amp;&amp; board.isInBounds(row, col);</span>
+  }
+
+  @Override
+  public boolean hasPawns(int row, int col) {
+<span class="pc bpc" id="L222" title="1 of 2 branches missed.">    return isCellAccessible(row, col)</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">        &amp;&amp; board.getCellAt(row, col).hasPawns();</span>
+  }
+
+  @Override
+  public boolean hasPawns(BoardPosition position) {
+<span class="fc" id="L228">    return hasPawns(position.getRow(), position.getCol());</span>
+  }
+
+  @Override
+  public int getPawnCount(int row, int col) {
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">    if (!isCellAccessible(row, col)) {</span>
+<span class="nc" id="L234">      return 0;</span>
+    }
+<span class="fc" id="L236">    return board.getCellAt(row, col).getPawnCount();</span>
+  }
+
+  @Override
+  public int getPawnCount(BoardPosition position) {
+<span class="fc" id="L241">    return getPawnCount(position.getRow(), position.getCol());</span>
+  }
+
+  @Override
+  public PlayerColor getCellOwner(int row, int col) {
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">    if (!isCellAccessible(row, col)) {</span>
+<span class="nc" id="L247">      return null;</span>
+    }
+<span class="fc" id="L249">    return board.getCellAt(row, col).getOwner();</span>
+  }
+
+  @Override
+  public PlayerColor getCellOwner(BoardPosition position) {
+<span class="fc" id="L254">    return getCellOwner(position.getRow(), position.getCol());</span>
+  }
+
+  @Override
+  public int getRowScore(int rowIndex, PlayerColor player) {
+<span class="pc bpc" id="L259" title="3 of 6 branches missed.">    if (board == null || rowIndex &lt; 0 || rowIndex &gt;= board.getRows()) {</span>
+<span class="nc" id="L260">      return 0;</span>
+    }
+<span class="fc" id="L262">    return board.calculateRowScore(rowIndex, player);</span>
+  }
+
+  @Override
+  public int getTotalScore(PlayerColor player) {
+<span class="pc bpc" id="L267" title="1 of 2 branches missed.">    if (scoreCalculator == null) {</span>
+<span class="nc" id="L268">      return 0;</span>
+    }
+<span class="fc" id="L270">    return scoreCalculator.calculateTotalScore(player);</span>
+  }
+
+  @Override
+  public List&lt;Card&gt; getCurrentPlayerHand() {
+<span class="pc bpc" id="L275" title="2 of 4 branches missed.">    if (turnManager == null || !gameState.isInProgress()) {</span>
+<span class="nc" id="L276">      return List.of();</span>
+    }
+<span class="fc" id="L278">    return turnManager.getCurrentPlayer().getHand();</span>
+  }
+
+  @Override
+  public int getRemainingDeckSize(PlayerColor player) {
+<span class="pc bpc" id="L283" title="1 of 2 branches missed.">    if (turnManager == null) {</span>
+<span class="nc" id="L284">      return 0;</span>
+    }
+<span class="fc" id="L286">    Player p = turnManager.getPlayer(player);</span>
+<span class="fc" id="L287">    return p.getDeckSize();</span>
+  }
+
+  @Override
+  public boolean canPlaceCard(BoardPosition position, int handIndex) {
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">    if (!gameState.isInProgress()) {</span>
+<span class="nc" id="L293">      return false;</span>
+    }
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">    if (!board.isInBounds(position)) {</span>
+<span class="nc" id="L296">      return false;</span>
+    }
+
+<span class="fc" id="L299">    Player currentPlayer = turnManager.getCurrentPlayer();</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">    if (!currentPlayer.isValidHandIndex(handIndex)) {</span>
+<span class="fc" id="L301">      return false;</span>
+    }
+
+<span class="fc" id="L304">    Card card = currentPlayer.getCardFromHand(handIndex);</span>
+<span class="fc" id="L305">    return placementValidator.canPlace(board, position, currentPlayer, card);</span>
+  }
+
+  @Override
+  public boolean canPlaceCard(int row, int col, int handIndex) {
+
+<span class="fc" id="L311">    return canPlaceCard(new BoardPosition(row, col), handIndex);</span>
+
+  }
+
+  @Override
+  public Card getCardAt(int row, int col) {
+<span class="nc bnc" id="L317" title="All 2 branches missed.">    if (!isCellAccessible(row, col)) {</span>
+<span class="nc" id="L318">      return null;</span>
+    }
+
+<span class="nc" id="L321">    return board.getCellAt(row, col).getCard();</span>
+
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

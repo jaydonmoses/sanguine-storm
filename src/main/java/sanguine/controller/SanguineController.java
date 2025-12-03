@@ -202,6 +202,9 @@ public class SanguineController implements Features, PlayerActionListener, TurnL
     // Update whether it's this player's turn
     isMyTurn = (newPlayer == playerColor) && !isGameOver;
 
+    // Update view title to show turn status
+    updateViewTitle(isGameOver);
+
     // Update the view
     view.refresh();
 
@@ -217,6 +220,25 @@ public class SanguineController implements Features, PlayerActionListener, TurnL
   }
 
   // ===== Helper methods =====
+
+  /**
+   * Updates the view's title to show player and turn status.
+   *
+   * @param isGameOver whether the game has ended
+   */
+  private void updateViewTitle(boolean isGameOver) {
+    String title = "Sanguine Storm - " + playerColor + " Player";
+    
+    if (isGameOver) {
+      title += " (Game Over)";
+    } else if (isMyTurn) {
+      title += " (Your Turn)";
+    } else {
+      title += " (Waiting)";
+    }
+    
+    view.setTitle(title);
+  }
 
   /**
    * Clears all pending selections.

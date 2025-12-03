@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="sanguine.model.PlayerTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2025-12-03T05:01:34.482Z" hostname="JAYDONMOSES" time="0.122">
+  <properties/>
+  <testcase name="testPlayerWithEmptyInitialDeck" classname="sanguine.model.PlayerTest" time="0.031"/>
+  <testcase name="testPlayCardFromHand" classname="sanguine.model.PlayerTest" time="0.006"/>
+  <testcase name="testDealZeroCards" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testNullDeck" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testDealMoreCardsThanInDeck" classname="sanguine.model.PlayerTest" time="0.003"/>
+  <testcase name="testHandImmutability" classname="sanguine.model.PlayerTest" time="0.003"/>
+  <testcase name="testDrawFromEmptyDeck" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testDealCards" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testGetHand" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testPlayerStateConsistency" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testPlayCardNegativeIndex" classname="sanguine.model.PlayerTest" time="0.007"/>
+  <testcase name="testDrawCard" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testPlayerIndependence" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testCardOrder" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testCanPlayCard" classname="sanguine.model.PlayerTest" time="0.003"/>
+  <testcase name="testPlayCardFromEmptyHand" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testPlayerCreation" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testDeckIsCopied" classname="sanguine.model.PlayerTest" time="0.001"/>
+  <testcase name="testEmptyDeckBehavior" classname="sanguine.model.PlayerTest" time="0.004"/>
+  <testcase name="testDealNegativeCards" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testPlayCardInvalidIndex" classname="sanguine.model.PlayerTest" time="0.006"/>
+  <testcase name="testNullColor" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testPlaySpecificCard" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <testcase name="testDrawMultipleCards" classname="sanguine.model.PlayerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
