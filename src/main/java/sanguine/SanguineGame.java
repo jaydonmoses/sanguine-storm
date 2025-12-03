@@ -16,6 +16,7 @@ import sanguine.strategy.BasicAI;
 import sanguine.strategy.MaximizeRowScore;
 import sanguine.strategy.MaximizeRowScoreStrat;
 import sanguine.strategy.PlayerStrategy;
+import sanguine.view.SanguineGraphicsView;
 import sanguine.view.SanguineView;
 
 /**
@@ -67,17 +68,20 @@ public final class SanguineGame {
       final String redPlayerType = args[4];
       final String bluePlayerType = args[5];
 
+      // Create model
+      SanguineModel model = new SanguineModelImplementation();
+
       // Load decks
       DeckReader reader = new DeckReader();
       final List<Card> redDeck = reader.readDeck(redDeckPath);
       final List<Card> blueDeck = reader.readDeck(blueDeckPath);
 
-      // Create model
-      SanguineModel model = new SanguineModelImplementation();
+      // Start the game
+      model.startGame(redDeck, blueDeck, rows, cols, HAND_SIZE);
 
       // Create views (one for each player)
-      SanguineView viewRed = new SanguineView(model);
-      SanguineView viewBlue = new SanguineView(model);
+      SanguineGraphicsView viewRed = new SanguineGraphicsView(model);
+      SanguineGraphicsView viewBlue = new SanguineGraphicsView(model);
 
       // Position windows so they don't overlap
       viewRed.setLocation(100, 100);
@@ -91,8 +95,7 @@ public final class SanguineGame {
       SanguineController controllerRed = new SanguineController(model, redPlayer, viewRed);
       SanguineController controllerBlue = new SanguineController(model, bluePlayer, viewBlue);
 
-      // Start the game
-      model.startGame(redDeck, blueDeck, rows, cols, HAND_SIZE);
+      controllerRed.onTurnChanged(PlayerColor.RED, false);
 
       // Make views visible
       viewRed.setVisible(true);
