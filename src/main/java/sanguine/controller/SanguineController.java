@@ -41,6 +41,8 @@ public class SanguineController implements Features, PlayerActionListener, TurnL
   // Track whether it's this player's turn
   private boolean isMyTurn;
 
+  private boolean gameOverDisplayed = false;
+
   /**
    * Constructs a controller for a specific player.
    *
@@ -199,6 +201,7 @@ public class SanguineController implements Features, PlayerActionListener, TurnL
 
   @Override
   public void onTurnChanged(PlayerColor newPlayer, boolean isGameOver) {
+
     // Update whether it's this player's turn
     isMyTurn = (newPlayer == playerColor) && !isGameOver;
 
@@ -253,6 +256,12 @@ public class SanguineController implements Features, PlayerActionListener, TurnL
    * Displays the game over message with winner and scores.
    */
   private void displayGameOver() {
+
+    if (gameOverDisplayed) {
+      return;
+    }
+    gameOverDisplayed = true;
+
     PlayerColor winner = model.getWinner();
     int redScore = model.getTotalScore(PlayerColor.RED);
     int blueScore = model.getTotalScore(PlayerColor.BLUE);
