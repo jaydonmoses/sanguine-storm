@@ -21,6 +21,9 @@ import sanguine.strategy.PlayerStrategy;
  * <p>When notified of their turn, machine players immediately compute their
  * next action using their strategy and publish the appropriate events.</p>
  */
+// Machine Player Class: This class implements the AI player using strategies (BasicAI, MaximizeRowScore, etc.).
+// When notifyTurn() is called, it computes an action via strategy.computeAction(), then publishes
+// onCardSelected, onCellSelected, onMoveConfirmed (or onPassRequested) to all registered listeners.
 public class MachinePlayer implements Player {
 
   private final PlayerColor color;

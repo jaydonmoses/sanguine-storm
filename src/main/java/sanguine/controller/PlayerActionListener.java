@@ -12,6 +12,9 @@ package sanguine.controller;
  * <p>The controller subscribes to these events from both the view and the 
  * player implementation it controls, creating a unified action pathway.</p>
  */
+// Player Actions Interface: This interface defines how subscribers (controllers) react to player actions.
+// It includes methods for card selection, cell selection, move confirmation (onMoveConfirmed), and passing (onPassRequested).
+// Both human (via view) and AI players (via strategy) publish these same events to the controller.
 public interface PlayerActionListener {
 
   /**

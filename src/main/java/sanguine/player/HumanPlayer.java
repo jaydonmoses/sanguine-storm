@@ -19,6 +19,9 @@ import sanguine.model.ReadonlySanguineModel;
  * <p>The human player's actual actions come from the view's event coordinator,
  * not from this class directly.</p>
  */
+// Human Player Class: This class implements the human player who interacts via GUI.
+// Unlike MachinePlayer, HumanPlayer doesn't publish events itself - the view's Features interface
+// publishes actions directly to the controller. This class exists to maintain uniform Player interface.
 public class HumanPlayer implements Player {
 
   private final PlayerColor color;

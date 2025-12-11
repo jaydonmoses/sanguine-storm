@@ -26,6 +26,9 @@ import sanguine.view.IView;
  *   <li>Display game-over messages with winner and score</li>
  * </ul>
  */
+// Controller Class: This is the main controller for HW7. It implements Features (view callbacks),
+// PlayerActionListener (reacts to player actions), and TurnListener (reacts to turn changes).
+// Each player has their own controller instance for proper turn-based coordination.
 public class SanguineController implements Features, PlayerActionListener, TurnListener {
 
   private final SanguineModel model;

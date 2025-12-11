@@ -244,4 +244,12 @@ public class ModelInterfaceTest {
   public void testPassBeforeGameStart() {
     model.pass(); // Should throw exception
   }
+  // Controller Tests: No controller-specific tests exist. The controller was tested manually through
+  // integration testing by running the game with various configurations (human vs human, human vs AI,
+  // AI vs AI). We verified turn enforcement, move confirmation, error handling, and game-over dialogs
+  // worked correctly through manual gameplay. Future work should include unit tests with mock objects
+  // to test controller behavior in isolation, particularly:
+  // 1. Testing that onMoveConfirmed() validates selections and calls model.placeCard() correctly
+  // 2. Testing that onTurnChanged() properly enables/disables player input based on turn
+  // 3. Testing error handling when model throws exceptions during invalid moves
 }

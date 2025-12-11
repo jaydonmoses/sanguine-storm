@@ -16,6 +16,9 @@ package sanguine.model;
  * <p>The model notifies all registered listeners when the turn changes, typically
  * after a card is placed or a pass occurs.</p>
  */
+// Model Status Listener Interface: This interface allows controllers to listen for turn changes.
+// The model also has ModelListener for general state changes, but TurnListener specifically
+// notifies about player turn switches, which is crucial for turn-based gameplay coordination.
 public interface TurnListener {
 
   /**

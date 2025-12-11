@@ -1,4 +1,12 @@
 # Sanguine Storm - Homework 7
+<!-- Images Location: The 4 required screenshots are located in the images/ directory at the root of the repository:
+     - images/StartOfGame_Sanguine.png
+     - images/RedTurn_Sanguine.png
+     - images/BlueTurn_Sanguine.png
+     - images/Intermediate_Sanguine.png
+     These are the same images from HW6 as our view design did not change.
+-->
+<!-- View Features Status: All view features from HW6 are fully functional. No view features are broken or missing. -->
 
 ## Project Overview
 This is a complete implementation of the Sanguine Storm card game with a graphical user interface, AI strategies, and controller components that enable both human and machine players.

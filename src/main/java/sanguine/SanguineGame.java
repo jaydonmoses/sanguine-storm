@@ -51,6 +51,12 @@ public final class SanguineGame {
    *
    * @param args command line arguments: rows cols redDeck blueDeck redPlayer bluePlayer
    */
+  // JAR Location: The JAR file is located at f25-hw07-groups-group-dry-sunrise-4557-dev.jar in the root of the repository.
+  // JAR Instructions: No special setup needed. The JAR can be run from the root directory. The deck files are in docs/ directory.
+  // JAR Command: java -jar f25-hw07-groups-group-dry-sunrise-4557-dev.jar 5 7 docs/red.config docs/blue.config human human
+  // Example with AI: java -jar f25-hw07-groups-group-dry-sunrise-4557-dev.jar 3 5 docs/red.config docs/blue.config human strategy1
+  // Player Options: human, strategy1 (BasicAI), strategy2 (MaximizeRowScore), strategy3 (MaximizeRowScoreStrat)
+  // See README lines 31-36 for detailed player type documentation.
   public static void main(String[] args) {
     
     // Validate command-line arguments

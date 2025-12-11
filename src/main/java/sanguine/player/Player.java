@@ -14,6 +14,8 @@ import sanguine.model.PlayerColor;
  * <p>Human players never actually publish events (the view does that for them),
  * but machine players actively compute and publish their moves.</p>
  */
+// User Player Interface: This interface is implemented by both MachinePlayer and HumanPlayer.
+// It defines how players notify controllers of their actions through the PlayerActionListener pattern.
 public interface Player {
 
   /**
