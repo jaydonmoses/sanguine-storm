@@ -1,205 +1,269 @@
-# Sanguine Storm - Homework 7
-<!-- Images Location: The 4 required screenshots are located in the images/ directory at the root of the repository:
-     - images/StartOfGame_Sanguine.png
-     - images/RedTurn_Sanguine.png
-     - images/BlueTurn_Sanguine.png
-     - images/Intermediate_Sanguine.png
-     These are the same images from HW6 as our view design did not change.
--->
-<!-- View Features Status: All view features from HW6 are fully functional. No view features are broken or missing. -->
+# Sanguine Storm
 
-## Project Overview
-This is a complete implementation of the Sanguine Storm card game with a graphical user interface, AI strategies, and controller components that enable both human and machine players.
+A sophisticated strategic card game implementation featuring a complete MVC architecture, intelligent AI opponents, and an interactive GUI. Built with Java and Swing, this project demonstrates advanced software design patterns, clean code principles, and comprehensive testing practices.
 
-## Architecture
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?style=flat&logo=gradle&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-GUI-blue)
 
-### Model (Part 1)
-The model represents the game state and enforces game rules.
+## 🎮 Project Overview
 
-**Key Classes:**
-- `SanguineModel` / `ReadonlySanguineModel` - Main model interfaces
-- `SanguineModelImplementation` - Complete game logic implementation
-- `Board` - Manages the grid of cells
-- `Cell` - Represents individual board positions
-- `Card` - Represents game cards with influence grids
-- `Player` / `IPlayer` - Manages player hands and decks
-- `TurnManager` - Handles turn alternation
-- `GameState` - Tracks game phase (not started, in progress, game over)
-- `ScoreCalculator` - Computes row and total scores
-- `PlacementValidator` - Validates card placement legality
-- `InfluenceApplicator` - Applies card influence to adjacent cells
+Sanguine Storm is a turn-based strategy card game where two players compete to control territory on a grid-based board. Each card has directional influence values that affect adjacent cells when played, creating dynamic strategic opportunities throughout the game.
 
-**Listeners:**
-- `ModelListener` - Notifies views of state changes
-- `TurnListener` - Notifies controllers when the active player changes
+This implementation showcases:
+- **Clean MVC Architecture** - Clear separation of concerns with well-defined interfaces
+- **Multiple AI Strategies** - Three different AI implementations with varying difficulty levels
+- **Flexible Player System** - Support for human vs. human, human vs. AI, or AI vs. AI matches
+- **Real-time GUI** - Responsive Swing-based interface with visual feedback
+- **Comprehensive Testing** - Extensive unit test coverage with JUnit
+- **Professional Build System** - Gradle-based build with Checkstyle enforcement
 
-### View (Part 2)
-The view displays the game state and captures user input.
+## 🏗️ Technical Architecture
 
-**Key Classes:**
-- `SanguineView` - Main GUI view implementing MVC Stage 5 pattern
-- `SanguineGraphicsView` - Alternative graphics view
-- `IView` - View interface with refresh and error display methods
-- `Features` - High-level user action interface (place card, pass, etc.)
-- `SelectionModel` - Tracks user's card and cell selections
-- `EventCoordinator` - Translates low-level GUI events to high-level features
-- `BoardPanel` - Renders the game board
-- `HandPanel` - Displays current player's hand
-- `RowScorePanel` - Shows row scores for each player
-- `CardRenderer` / `CellRenderer` - Visual rendering components
+### Model-View-Controller Pattern
+The application implements a clean MVC architecture with well-defined boundaries and interfaces.
 
-### Controller (Part 3 - Current Assignment)
-The controller mediates between model, view, and players.
+#### **Model Layer**
+Encapsulates all game logic and state management:
+- **SanguineModel** - Core game interface with methods for game flow control
+- **ReadonlySanguineModel** - Read-only view of game state for observers
+- **Board & Cell** - Grid-based game board representation
+- **Card** - Card entities with directional influence mechanics
+- **Player Management** - Player state, hands, and deck tracking
+- **Game Logic Components**:
+  - `TurnManager` - Alternates turns between players
+  - `ScoreCalculator` - Computes scores based on territory control
+  - `PlacementValidator` - Validates move legality
+  - `InfluenceApplicator` - Applies card effects to the board
+- **Observer Pattern** - `ModelListener` and `TurnListener` for reactive updates
 
-**Key Classes:**
-- `SanguineController` - Main controller managing one player
-  - Implements `Features`, `PlayerActionListener`, and `TurnListener`
-  - Enforces turn-based rules (only active player can act)
-  - Validates selections before placing cards
-  - Handles exceptions and displays error messages
-  - Updates view titles to show turn status
-  - Displays game-over dialog with scores
+#### **View Layer**
+Swing-based GUI with component-driven design:
+- **SanguineView** - Main graphical interface implementation
+- **Custom Panels**:
+  - `BoardPanel` - Interactive game board visualization
+  - `HandPanel` - Current player's card display
+  - `RowScorePanel` - Real-time score tracking
+- **Rendering System** - Custom renderers for cards and cells with theme support
+- **Event Coordination** - Translates low-level mouse events to high-level game actions
+- **SelectionModel** - Tracks user selections with visual feedback
 
-**Player Implementations:**
-- `Player` - Interface for both human and AI players
-- `HumanPlayer` - Waits for GUI input; actions published by view
-- `MachinePlayer` - Uses strategies to compute moves automatically
+#### **Controller Layer**
+Mediates between model, view, and player logic:
+- **SanguineController** - Per-player controller implementing:
+  - `Features` interface for high-level view actions
+  - `PlayerActionListener` for receiving player moves
+  - `TurnListener` for turn-based coordination
+- **Turn Enforcement** - Ensures only the active player can perform actions
+- **Error Handling** - Validates actions and displays user-friendly error messages
+- **Game Flow** - Manages game initialization, turn progression, and game-over states
 
-**Listener Interfaces:**
-- `PlayerActionListener` - Controller subscribes to player actions
-  - `onCardSelected(int handIndex)`
-  - `onCellSelected(int row, int col)`
-  - `onMoveConfirmed()`
-  - `onPassRequested()`
+#### **Player System**
+Abstraction supporting both human and AI players:
+- **Player Interface** - Unified API for all player types
+- **HumanPlayer** - Receives input from GUI interactions
+- **MachinePlayer** - Uses strategies to compute moves automatically
+- **Publisher Pattern** - Players publish actions that controllers consume
 
-### Strategy (AI Players)
-AI strategies compute optimal moves for machine players.
+#### **AI Strategy System**
+Pluggable AI strategies with varying sophistication:
+- **Strategy Interface** - Common API for all AI implementations
+- **BasicAI** - Simple fill-first approach for beginners
+- **MaximizeRowScore** - Evaluates moves to maximize immediate score gain
+- **Action Abstraction** - Encapsulates player decisions (place card or pass)
 
-**Key Classes:**
-- `PlayerStrategy` - Interface for all strategies
-- `BasicAI` (strategy1) - Simple fill-first strategy
-- `MaximizeRowScore` (strategy2) - Maximizes immediate row score
-- `MaximizeRowScoreStrat` (strategy3) - Alternative row score maximization
-- `Action` - Represents a player action (place card or pass)
+#### **Configuration System**
+Flexible game setup through configuration files:
+- **DeckReader** - Parses deck configuration files
+- **CardParser** - Converts text definitions to card objects
+- **InfluenceGridParser** - Parses directional influence values
 
-### Other Components
-- `DeckReader` - Reads deck configuration files
-- `CardParser` / `InfluenceGridParser` - Parse card definitions
-- `TextualView` - Console-based view for testing
+## 🚀 Getting Started
 
-## Running the Game
+### Prerequisites
+- Java 11 or higher
+- Gradle (wrapper included)
 
-### Command-Line Usage
+### Building the Project
+```bash
+# Clone the repository
+git clone https://github.com/jaydonmoses/sanguine-storm.git
+cd sanguine-storm
+
+# Build the project
+./gradlew build
+
+# Create executable JAR
+./gradlew jar
+```
+
+The JAR file will be generated at `build/libs/sanguine-hw07-dev.jar`
+
+### Running the Game
+
+**Command Syntax:**
 ```bash
 java -jar sanguine-hw07-dev.jar <rows> <cols> <redDeck> <blueDeck> <redPlayer> <bluePlayer>
 ```
 
-**Arguments:**
-- `rows` - Number of board rows (positive integer)
-- `cols` - Number of board columns (odd integer > 1)
-- `redDeck` - Path to Red player's deck file
-- `blueDeck` - Path to Blue player's deck file
-- `redPlayer` - Red player type: `human`, `strategy1`, `strategy2`, `strategy3`
-- `bluePlayer` - Blue player type: `human`, `strategy1`, `strategy2`, `strategy3`
+**Parameters:**
+- `rows` - Board height (positive integer)
+- `cols` - Board width (odd integer > 1)
+- `redDeck` - Path to Red player's deck configuration
+- `blueDeck` - Path to Blue player's deck configuration
+- `redPlayer` - Player type: `human`, `strategy1`, `strategy2`, or `strategy3`
+- `bluePlayer` - Player type: `human`, `strategy1`, `strategy2`, or `strategy3`
 
-**Examples:**
+**Example Gameplay Scenarios:**
+
 ```bash
-# Two human players on a 5x7 board
+# Human vs. Human (5x7 board)
 java -jar sanguine-hw07-dev.jar 5 7 docs/red.config docs/blue.config human human
 
-# Human vs AI on a 3x5 board
+# Human vs. AI - Basic difficulty (3x5 board)
 java -jar sanguine-hw07-dev.jar 3 5 docs/red.config docs/blue.config human strategy1
 
-# Two AI players
+# Human vs. AI - Advanced difficulty (5x7 board)
+java -jar sanguine-hw07-dev.jar 5 7 docs/red.config docs/blue.config human strategy2
+
+# Watch AI vs. AI match (5x11 board)
 java -jar sanguine-hw07-dev.jar 5 11 docs/red.config docs/blue.config strategy2 strategy3
 ```
 
-## Changes for Part 3
+## 💡 Key Design Highlights
 
-### New Classes Added
-1. **Controller Package:**
-   - `SanguineController` - Main controller implementation
-   - `PlayerActionListener` - Interface for controller to receive player actions
+### Design Patterns Implemented
 
-2. **Player Package:**
-   - `Player` - Interface for all player types
-   - `HumanPlayer` - Human player implementation
-   - `MachinePlayer` - AI player implementation
+#### **Observer Pattern**
+Multiple implementations for reactive programming:
+- Model notifies views via `ModelListener` when state changes
+- Model notifies controllers via `TurnListener` when turns change
+- Players publish actions via `PlayerActionListener` that controllers consume
 
-3. **Model Package:**
-   - `TurnListener` - Interface for turn change notifications
+#### **Strategy Pattern**
+AI behaviors are encapsulated in interchangeable strategies:
+- `PlayerStrategy` interface allows runtime strategy selection
+- Multiple AI implementations with different decision-making algorithms
+- Easy to add new strategies without modifying existing code
 
-### Modified Classes
-1. **SanguineModel / ReadonlySanguineModel:**
-   - Added `addTurnListener()` and `removeTurnListener()` methods
-   - Model now notifies turn listeners when active player changes
+#### **MVC Architecture**
+Strict separation of concerns:
+- Model contains zero UI code and zero controller references
+- View is passive - it displays state and forwards user input
+- Controller orchestrates interactions and enforces game rules
 
-2. **SanguineModelImplementation:**
-   - Implemented turn listener registration
-   - Added `announceTurnChanged()` helper method
-   - Notifies turn listeners after `startGame()`, `placeCard()`, and `pass()`
+#### **Dual Controller Design**
+Each player gets their own controller for several architectural benefits:
+- **Scalability** - Design supports future networked multiplayer
+- **Independence** - Each controller manages its own player's lifecycle
+- **Simplicity** - Controllers don't need complex multi-player coordination logic
+- **Testability** - Each controller can be tested in isolation
 
-3. **IView Interface:**
-   - Added `setTitle(String title)` method for dynamic window titles
+### Technical Decisions
 
-4. **SanguineView / SanguineGraphicsView:**
-   - Implemented `setTitle()` method
+#### **Per-Player Views**
+Two separate windows provide each player with their own perspective:
+- Window titles dynamically update: "(Your Turn)", "(Waiting)", "(Game Over)"
+- Clear visual feedback prevents confusion in hotseat play
+- Simulates networked play architecture
 
-5. **SanguineGame (Main):**
-   - Complete rewrite to support command-line configuration
-   - Creates two views, two players, and two controllers
-   - Calls `model.startGame()` after all components are wired
-   - Positions windows side-by-side
+#### **Player Abstraction**
+Unified interface for human and AI players:
+- Controllers treat all players identically
+- Input source (GUI vs. strategy) is transparent to the controller
+- Enables any combination: human vs. human, human vs. AI, AI vs. AI
 
-6. **MockSanguineModel (Test):**
-   - Added stubs for `addTurnListener()` and `removeTurnListener()`
+#### **Turn-Based Enforcement**
+Controllers enforce turn rules at the controller layer, not the view:
+- Controller ignores actions when it's not the player's turn
+- Model remains unaware of which controller made a request
+- Clean separation allows model reuse in other contexts (e.g., networked play)
 
-### Design Decisions
+#### **Event-Driven Architecture**
+Asynchronous communication between components:
+- Views don't directly call model methods
+- Players publish actions; controllers subscribe and forward to model
+- Loose coupling enables independent testing and future extensions
 
-#### Why Two Controllers?
-In multi-player games with asynchronous input, each player needs their own controller. This design:
-- Allows each controller to manage turn-taking for its player
-- Enables controllers to run independently (important for future networked play)
-- Cleanly separates concerns: each controller only cares about its player
+## 🧪 Testing & Quality Assurance
 
-#### Player Action Publishing
-Both human and machine players can publish the same player action events:
-- **Human players:** View publishes actions when user clicks
-- **Machine players:** Strategy computes action, then player publishes it
-- **Controller:** Subscribes to both, treats them uniformly
+### Comprehensive Test Suite
+The project includes extensive unit tests covering all major components:
+- **Model Tests** - Game logic, placement validation, score calculation, influence application
+- **Controller Tests** - Turn enforcement, action handling, error management
+- **View Tests** - Component rendering, event handling, selection tracking
+- **Strategy Tests** - AI decision-making algorithms
+- **Reader Tests** - Configuration file parsing
 
-This design means the controller doesn't need to know if it's controlling a human or AI.
-
-#### Turn-Based Coordination
-The controller enforces turn rules by:
-1. Subscribing to `TurnListener` from model
-2. Setting `isMyTurn` flag based on notifications
-3. Ignoring all player actions when `isMyTurn == false`
-4. Notifying player when it becomes their turn (triggers AI computation)
-
-#### View Title Updates
-View window titles dynamically show:
-- Player color (RED or BLUE)
-- Turn status: "(Your Turn)", "(Waiting)", or "(Game Over)"
-- Example: "Sanguine Storm - RED Player (Your Turn)"
-
-This provides clear feedback about which player should act.
-
-## Testing
-Run tests with:
+**Run all tests:**
 ```bash
 ./gradlew test
 ```
 
-Generate coverage report:
+**Generate coverage report:**
 ```bash
 ./gradlew jacocoTestReport
 ```
+Coverage report will be available at: `build/reports/jacoco/test/html/index.html`
 
-## Building
-Create JAR file:
+### Code Quality
+- **Checkstyle** - Enforces consistent coding standards
+- **Mock Objects** - Isolated unit testing with mock implementations
+- **JUnit** - Industry-standard testing framework
+
+## 🛠️ Development Tools
+
+### Gradle Build System
 ```bash
+# Clean build artifacts
+./gradlew clean
+
+# Build without tests
+./gradlew build -x test
+
+# Run checkstyle
+./gradlew check
+
+# Create executable JAR
 ./gradlew jar
 ```
 
-JAR will be created at: `build/libs/sanguine-hw07-dev.jar`
+### Project Structure
+- `src/main/java/` - Production source code
+- `src/test/java/` - Test source code
+- `docs/` - Sample deck configurations
+- `config/checkstyle/` - Code quality rules
+- `build.gradle` - Build configuration
+
+## 🎯 Skills Demonstrated
+
+This project showcases proficiency in:
+- **Object-Oriented Design** - SOLID principles, design patterns, clean architecture
+- **Java Development** - Advanced Java features, Swing GUI, event-driven programming
+- **Software Architecture** - MVC pattern, observer pattern, strategy pattern
+- **Testing** - Unit testing, mock objects, test-driven development
+- **Build Tools** - Gradle configuration, dependency management
+- **Code Quality** - Checkstyle compliance, code reviews, documentation
+- **Problem Solving** - AI algorithms, game logic, state management
+- **Version Control** - Git workflow, commit history, code organization
+
+## 📸 Screenshots
+
+Game screenshots are available in the `images/` directory:
+- `StartOfGame_Sanguine.png` - Initial game state
+- `RedTurn_Sanguine.png` - Red player's turn
+- `BlueTurn_Sanguine.png` - Blue player's turn
+- `Intermediate_Sanguine.png` - Mid-game state
+
+## 📝 License
+
+This project was developed as part of an academic software development course.
+
+## 👤 Author
+
+**Jaydon Moses**
+- GitHub: [@jaydonmoses](https://github.com/jaydonmoses)
+
+---
+
+*Built with Java, Swing, and a passion for clean code architecture.*
